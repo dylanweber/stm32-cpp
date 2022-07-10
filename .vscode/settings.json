@@ -1,0 +1,7 @@
+{
+	"C_Cpp.intelliSenseEngine": "Default",
+	"cmake.sourceDirectory": "${workspaceFolder}/src",
+	"cmake.buildDirectory": "${workspaceFolder}/build",
+	"cmake.generator": "Ninja",
+	"cmake.cmakePath": "C:/msys64/mingw64/bin/cmake.exe"
+}
