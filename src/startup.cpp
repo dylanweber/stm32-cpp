@@ -1,12 +1,46 @@
-// External definition for __stack_top__
-extern int __stack_top__;
+#include <cstddef>
+
+// External definition for __stack_top__, __preinit list, and __init list
+extern "C" int __stack_top__;
+extern "C" void (*__preinit_array_start[])(void);
+extern "C" void (*__preinit_array_end[])(void);
+extern "C" void (*__init_array_start[])(void);
+extern "C" void (*__init_array_end[])(void);
 
 // Prototype definition of main function
 int main();
+// Prototype definition of default handler
+void Default_Handler();
+// Prototype definition of Initialize
+void Initialize();
 
-// Reset handler from ISR table
+/**
+ * @brief Reset handler that exectures the initialization functions then calls main
+ *
+ */
 extern "C" void Reset_Handler() {
+	Initialize();
 	main();
+	Default_Handler();
+}
+
+/**
+ * @brief Goes through all initialization functions in __preinit_array_start -> __preinit_array_end
+ * and __init_array_start -> __init_array_end and executes them
+ *
+ */
+void Initialize() {
+	// Call all initializers & constructors
+	size_t count;
+	size_t i;
+
+	count = __preinit_array_end - __preinit_array_start;
+	for (i = 0; i < count; i++)
+		__preinit_array_start[i]();
+
+	count = __init_array_end - __init_array_start;
+	for (i = 0; i < count; i++)
+		__init_array_start[i]();
 }
 
 void Default_Handler() {

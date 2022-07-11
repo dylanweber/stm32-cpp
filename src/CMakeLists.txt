@@ -12,7 +12,8 @@ set(linker_script ${CMAKE_SOURCE_DIR}/STM32F401CCU6.ld)
 
 # ELF executable
 set(SRC startup.cpp
-	main.cpp)
+	main.cpp
+	TestClass.cpp)
 
 add_executable(${elf_file} ${SRC})
 
@@ -28,6 +29,7 @@ target_link_options(${elf_file} PRIVATE
 	LINKER:--cref
 	-T ${linker_script}
 	--specs=nosys.specs
+	--specs=nano.specs
 )
 
 # Set linker script as target dependency

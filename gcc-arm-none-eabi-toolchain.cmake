@@ -25,7 +25,8 @@ add_compile_options(
 	-mcpu=cortex-m4
 	-mfpu=fpv4-sp-d16
 	-mfloat-abi=hard
-	-mthumb-interwork
+
+	# -mthumb-interwork
 )
 
 # Set linker flags
@@ -34,5 +35,6 @@ add_link_options(
 	-mcpu=cortex-m4
 	-mfpu=fpv4-sp-d16
 	-mfloat-abi=hard
-	-mthumb-interwork
+
+	# -mthumb-interwork
 )
