@@ -26,7 +26,8 @@ add_compile_options(
 	-mfpu=fpv4-sp-d16
 	-mfloat-abi=hard
 
-	# -mthumb-interwork
+	-fno-exceptions
+	-fno-unwind-tables
 )
 
 # Set linker flags
@@ -36,5 +37,8 @@ add_link_options(
 	-mfpu=fpv4-sp-d16
 	-mfloat-abi=hard
 
-	# -mthumb-interwork
+	-fno-exceptions
+	-fno-unwind-tables
+
+	-nostartfiles
 )

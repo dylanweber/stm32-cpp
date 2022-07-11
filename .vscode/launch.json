@@ -6,9 +6,11 @@
 	"configurations": [
 		{
 			"type": "cppdbg",
-			"request": "attach",
+			"request": "launch",
 			"name": "(gdb) Attach",
+			"cwd": "${workspaceRoot}",
 			"program": "${workspaceRoot}/build/stm32-cpp-test.elf",
+			"MIMode": "gdb",
 			"miDebuggerServerAddress": "localhost:4242",
 			"miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb-multiarch.exe"
 		}

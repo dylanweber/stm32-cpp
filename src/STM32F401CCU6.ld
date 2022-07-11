@@ -64,11 +64,11 @@ SECTIONS
         KEEP (*(.dtors))
     } > FLASH
     
-    .ARM.exidx : {
+    /* .ARM.exidx : {
         __exidx_start = .;
         *(.ARM.exidx* .gnu.linkonce.armexidx.*)
         __exidx_end = .;
-    } > FLASH
+    } > FLASH */
 
     .bss : {
         __bss_start__ = .;
