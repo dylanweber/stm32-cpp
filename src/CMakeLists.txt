@@ -46,7 +46,7 @@ add_custom_command(
 	TARGET ${elf_file} POST_BUILD
 	BYPRODUCTS ${hex_file} ${bin_file} ${lst_file}
 	MAIN_DEPENDENCY ${elf_file}
-	COMMAND ${CMAKE_OBJCOPY} -O ihex ${elf_file} ${hex_file}
-	COMMAND ${CMAKE_OBJCOPY} -O binary ${elf_file} ${bin_file}
-	COMMAND ${CMAKE_OBJDUMP} -S -D ${elf_file} > ${lst_file}
+	COMMAND ${CMAKE_OBJCOPY} --output-target=ihex ${elf_file} ${hex_file}
+	COMMAND ${CMAKE_OBJCOPY} --output-target=binary ${elf_file} ${bin_file}
+	COMMAND ${CMAKE_OBJDUMP} --source --syms --disassemble --demangle ${elf_file} > ${lst_file}
 )

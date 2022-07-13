@@ -28,6 +28,8 @@ SECTIONS
         *(.rodata*)
     } > FLASH
 
+    __data_flash__ = LOADADDR(.data);
+
     .preinit_array : {
         PROVIDE_HIDDEN (__preinit_array_start = .);
         KEEP (*(.preinit_array))
@@ -69,6 +71,13 @@ SECTIONS
         *(.ARM.exidx* .gnu.linkonce.armexidx.*)
         __exidx_end = .;
     } > FLASH */
+
+    .data : {
+        . = ALIGN(4);
+        __data_start__ = .;
+        *(.data*);
+        __data_end__ = .;
+    } > RAM AT > FLASH
 
     .bss : {
         __bss_start__ = .;

@@ -2,7 +2,7 @@
 
 GPIO::GPIO() {
 	this->SetMode(13, GPIO::OUTPUT);
-	// this->SetType(13, GPIO::OPEN_DRAIN);
+	this->SetType(13, GPIO::PUSH_PULL);
 	this->SetResistor(13, GPIO::PULL_UP);
 }
 
@@ -19,10 +19,10 @@ void GPIO::SetMode(uint8_t pin_num, enum gpio_mode mode) {
 	this->MODER &= ~(0b11 << (2 * pin_num));
 	switch (mode) {
 		case OUTPUT:
-			this->MODER |= (0b10 << (2 * pin_num));
+			this->MODER |= (0b01 << (2 * pin_num));
 			break;
 		case ALTERNATE:
-			this->MODER |= (0b01 << (2 * pin_num));
+			this->MODER |= (0b10 << (2 * pin_num));
 			break;
 		case ANALOG:
 			this->MODER |= (0b11 << (2 * pin_num));
@@ -34,6 +34,7 @@ void GPIO::SetMode(uint8_t pin_num, enum gpio_mode mode) {
 }
 
 void GPIO::SetType(uint8_t pin_num, enum gpio_type type) {
+	this->OTYPER &= ~(1 << pin_num);
 	this->OTYPER |= ((type == OPEN_DRAIN) << pin_num);
 }
 
@@ -53,9 +54,9 @@ void GPIO::SetResistor(uint8_t pin_num, enum gpio_pupd pupd_type) {
 }
 
 void GPIO::EnableOutput(uint8_t pin_num) {
-	this->ODR |= (1 << pin_num);
+	this->BSRR = (1 << pin_num);
 }
 
 void GPIO::DisableOutput(uint8_t pin_num) {
-	this->ODR &= ~(1 << pin_num);
+	this->BSRR = (1 << (pin_num + 16));
 }
