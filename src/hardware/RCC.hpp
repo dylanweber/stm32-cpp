@@ -1,0 +1,248 @@
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <tuple>
+#include <type_traits>
+
+#pragma once
+
+#define HSE_CRYSTAL_FREQ_HZ 25000000
+#define HSI_CRYSTAL_FREQ_HZ 16000000
+
+#define TARGET_SYSTEM_CLOCK 84000000
+
+using reg32_t = volatile uint32_t;
+
+class RCC {
+  private:
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t : 4;
+			reg32_t PLLI2SRDY : 1;
+			reg32_t PLLI2SON : 1;
+			reg32_t PLLRDY : 1;
+			reg32_t PLLON : 1;
+			reg32_t : 4;
+			reg32_t CSSON : 1;
+			reg32_t HSEBYP : 1;
+			reg32_t HSERDY : 1;
+			reg32_t HSEON : 1;
+			reg32_t HSICAL : 8;
+			reg32_t HSITRIM : 5;
+			reg32_t : 1;
+			reg32_t HSIRDY : 1;
+			reg32_t HSION : 1;
+		} bits;
+	} CR;
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t : 4;
+			reg32_t PLLQ : 4;
+			reg32_t : 1;
+			reg32_t PLLSRC : 1;
+			reg32_t : 4;
+			reg32_t PLLP : 2;
+			reg32_t : 1;
+			reg32_t PLLN : 9;
+			reg32_t PLLM : 6;
+		} bits;
+	} PLLCFGR;
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t MCO2 : 2;
+			reg32_t MCO2PRE : 3;
+			reg32_t MCO1PRE : 3;
+			reg32_t I2SSRC : 1;
+			reg32_t MCO1 : 2;
+			reg32_t RTCPRE : 5;
+			reg32_t PPRE2 : 3;
+			reg32_t PPRE1 : 3;
+			reg32_t : 2;
+			reg32_t HPRE : 4;
+			reg32_t SWS : 2;
+			reg32_t SW : 2;
+		} bits;
+	} CFGR;
+	reg32_t CIR;
+	reg32_t AHB1RSTR;
+	reg32_t AHB2RSTR;
+	reg32_t : 32;
+	reg32_t : 32;
+	reg32_t APB1RSTR;
+	reg32_t APB2RSTR;
+	reg32_t : 32;
+	reg32_t : 32;
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t : 9;
+			reg32_t DMA2EN : 1;
+			reg32_t DMA1EN : 1;
+			reg32_t : 8;
+			reg32_t CRCEN : 1;
+			reg32_t : 4;
+			reg32_t GPIOHEN : 1;
+			reg32_t : 2;
+			reg32_t GPIOEEN : 1;
+			reg32_t GPIODEN : 1;
+			reg32_t GPIOCEN : 1;
+			reg32_t GPIOBEN : 1;
+			reg32_t GPIOAEN : 1;
+		} bits;
+	} AHB1ENR;
+	reg32_t AHB2ENR;
+	reg32_t : 32;
+	reg32_t : 32;
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t : 3;
+			reg32_t PWREN : 1;
+			reg32_t : 4;
+			reg32_t I2C3EN : 1;
+			reg32_t I2C2EN : 1;
+			reg32_t I2C1EN : 1;
+			reg32_t : 3;
+			reg32_t USART2EN : 1;
+			reg32_t : 1;
+			reg32_t SPI3EN : 1;
+			reg32_t SPI2EN : 1;
+			reg32_t : 2;
+			reg32_t WWDGEN : 1;
+			reg32_t : 7;
+			reg32_t TIM5EN : 1;
+			reg32_t TIM4EN : 1;
+			reg32_t TIM3EN : 1;
+			reg32_t TIM2EN : 1;
+		} bits;
+	} APB1ENR;
+	reg32_t APB2ENR;
+	reg32_t : 32;
+	reg32_t : 32;
+	reg32_t AHB1LPENR;
+	reg32_t AHB2LPENR;
+	reg32_t : 32;
+	reg32_t : 32;
+	reg32_t APB1LPENR;
+	reg32_t APB2LPENR;
+	reg32_t : 32;
+	reg32_t : 32;
+	reg32_t BDCR;
+	reg32_t CSR;
+	reg32_t : 32;
+	reg32_t : 32;
+	reg32_t SSCGR;
+	reg32_t PLLI2SCFGR;
+	reg32_t : 32;
+	reg32_t DCKCFGR;
+
+  public:
+	RCC();
+
+	void *operator new(std::size_t);
+
+	void EnableExternalSystemClock();
+	void EnableGPIO(int selection);
+
+	/**
+	 * @brief Calculate system clock frequency through PLL register values
+	 *
+	 * @param hs_crystal_freq HS clock signal frequency in Hz
+	 * @param pll_m M divisor
+	 * @param pll_n N mulitplier
+	 * @param pll_p P divisor in register form
+	 * @return constexpr int System clock frequency
+	 */
+	static constexpr int CalculateSysClock(uint32_t hs_crystal_freq, uint32_t pll_m, uint32_t pll_n,
+										   uint32_t pll_p) {
+		return ((hs_crystal_freq / pll_m) * pll_n) / ((pll_p * 2) + 2);
+	}
+
+	/**
+	 * @brief Returns best match for PLL M, N, and P register values for main MCU PLL
+	 *
+	 * @param hs_crystal_freq Input HS clock signal frequency in Hz
+	 * @param target Target system clock frequency
+	 * @return constexpr std::tuple<uint32_t, uint32_t, uint32_t> M, N, and P values in tuple
+	 */
+	static constexpr std::tuple<uint32_t, uint32_t, uint32_t>
+	CalculatePLLClocks(uint32_t hs_crystal_freq, uint32_t target) {
+		uint32_t pll_m = 1, optimum_pll_n = 0, optimum_pll_p = 0;
+		int64_t min_diff = INT64_MAX;
+
+		// Calculate PLL M value to satisfy frequency constraints
+		while (hs_crystal_freq / pll_m > 2100000) {
+			pll_m++;
+		}
+
+		// Iterate through all values of N and P to find closest match to target
+		for (uint32_t pll_n = 430; pll_n > 50; pll_n--) {
+			for (uint32_t pll_p = 2; pll_p <= 8; pll_p += 2) {
+				// Calculate system clock with crystal, M, N, and P
+				uint32_t clock =
+					RCC::CalculateSysClock(hs_crystal_freq, pll_m, pll_n, (pll_p - 2) / 2);
+				if ((hs_crystal_freq / pll_m) * pll_n < 432000000 && clock < 84000000) {
+					// Calcualte absolute difference between target and calculated clock
+					int64_t diff = (static_cast<int64_t>(target) - static_cast<int64_t>(clock));
+					diff *= ((diff < 0) ? -1 : 1);
+
+					// If it's closer than previously saved result, overwrite it
+					if (diff <= min_diff) {
+						min_diff = diff;
+						optimum_pll_n = pll_n;
+						optimum_pll_p = pll_p;
+					}
+				}
+			}
+		}
+
+		// Return closest answer in register form
+		return {pll_m, optimum_pll_n, (optimum_pll_p - 2) / 2};
+	}
+
+	/**
+	 * @brief Calculate system clock frequency through target clock frequency
+	 *
+	 * @param hs_crystal_freq HS clock signal frequency in Hz
+	 * @return constexpr int System clock frequency
+	 */
+	static constexpr int GetSystemClock(uint32_t hs_crystal_freq) {
+		auto pll_clocks = RCC::CalculatePLLClocks(hs_crystal_freq, TARGET_SYSTEM_CLOCK);
+
+		return RCC::CalculateSysClock(hs_crystal_freq, std::get<0>(pll_clocks),
+									  std::get<1>(pll_clocks), std::get<2>(pll_clocks));
+	}
+
+	/**
+	 * @brief Calcualte APB2 clock prescaler
+	 *
+	 * @param sys_clock Current system clock
+	 * @return constexpr int APB2 prescaler value
+	 */
+	static constexpr int CalculateLSAPB2Prescaler(uint32_t sys_clock) {
+		int divisor = 1;
+
+		while (sys_clock / divisor > 42000000) {
+			divisor *= 2;
+		}
+
+		switch (divisor) {
+			case 1:
+				return 0b000;
+			case 2:
+				return 0b100;
+			case 4:
+				return 0b101;
+			case 8:
+				return 0b110;
+			case 16:
+				return 0b111;
+		}
+	}
+};
+
+static_assert(sizeof(RCC) == 36 * sizeof(reg32_t), "RCC contains padding bytes.");
+static_assert(std::is_standard_layout<RCC>::value, "RCC isn't standard layout.");

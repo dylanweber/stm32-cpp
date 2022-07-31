@@ -9,9 +9,50 @@
 		"cmake.sourceDirectory": "${workspaceFolder}/src",
 		"cmake.buildDirectory": "${workspaceFolder}/build",
 		"cmake.generator": "Ninja",
-		"cmake.cmakePath": "C:/msys64/mingw64/bin/cmake.exe",
+		"cmake.environment": {
+			"PATH": "C:\\msys64\\mingw64\\bin;${env:PATH}"
+		},
+		"terminal.integrated.profiles.windows": {
+			"MinGW64 Bash": {
+				"path": "C:\\msys64\\usr\\bin\\bash.exe",
+				"args": [
+					"--login",
+					"-i"
+				],
+				"env": {
+					"CHERE_INVOKING": "1",
+					"MSYSTEM": "MINGW64"
+				}
+			},
+			"MinGW64 CMD": {
+				"path": "C:\\WINDOWS\\system32\\cmd.exe",
+				"env": {
+					"PATH": "C:\\msys64\\mingw64\\bin;${env:PATH}"
+				}
+			}
+		},
+		"terminal.integrated.defaultProfile.windows": "MinGW64 Bash",
 		"files.associations": {
-			"bit": "cpp"
+			"type_traits": "cpp",
+			"array": "cpp",
+			"atomic": "cpp",
+			"cmath": "cpp",
+			"compare": "cpp",
+			"concepts": "cpp",
+			"cstdarg": "cpp",
+			"cstddef": "cpp",
+			"cstdint": "cpp",
+			"cstdio": "cpp",
+			"cstdlib": "cpp",
+			"cstring": "cpp",
+			"exception": "cpp",
+			"tuple": "cpp",
+			"utility": "cpp",
+			"initializer_list": "cpp",
+			"limits": "cpp",
+			"new": "cpp",
+			"*.tcc": "cpp",
+			"typeinfo": "cpp"
 		}
 	}
 }

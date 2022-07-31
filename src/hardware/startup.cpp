@@ -18,7 +18,7 @@ extern "C" void (*__init_array_start[])(void);
 extern "C" void (*__init_array_end[])(void);
 
 // Prototype definition of main function
-int main();
+int boot_main();
 
 namespace Startup {
 /**
@@ -42,7 +42,7 @@ void Initialize();
  */
 extern "C" void Reset_Handler() {
 	Startup::Initialize();
-	main();
+	boot_main();
 	Startup::Default_Handler();
 }
 
@@ -51,11 +51,11 @@ void Startup::Initialize() {
 
 	// Copy static values from flash .data to RAM .data
 	count = &__data_end__ - &__data_start__;
-	memcpy(&__data_start__, &__data_flash__, count);
+	std::memcpy(&__data_start__, &__data_flash__, count);
 
 	// Set BSS area to zero
 	count = &__bss_end__ - &__bss_start__;
-	memset(&__bss_start__, 0, count);
+	std::memset(&__bss_start__, 0, count);
 
 	// Call all initializers & constructors
 	size_t i;

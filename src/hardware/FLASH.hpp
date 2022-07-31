@@ -1,0 +1,73 @@
+#include "RCC.hpp"
+
+#include <cstdint>
+#include <type_traits>
+
+#pragma once
+
+#define TARGET_SYSTEM_VOLTAGE 3.3f
+
+using reg32_t = volatile uint32_t;
+
+class FLASH {
+  private:
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t : 19;
+			reg32_t DCRST : 1;
+			reg32_t ICRST : 1;
+			reg32_t DCEN : 1;
+			reg32_t ICEN : 1;
+			reg32_t PRFTEN : 1;
+			reg32_t : 4;
+			reg32_t LATENCY : 4;
+		} bits;
+	} ACR;
+	reg32_t KEYR;
+	reg32_t OPTKEYR;
+	reg32_t SR;
+	reg32_t CR;
+	reg32_t OPTCR;
+
+  public:
+	FLASH();
+
+	void *operator new(std::size_t);
+
+	static constexpr uint8_t CalculateFlashLatency(float operating_voltage, int frequency) {
+		int multiple = 0;
+
+		// Determine wait state divisor
+		if (operating_voltage < 3.6) {
+			multiple = 30;
+		}
+
+		if (operating_voltage < 2.7) {
+			multiple = 24;
+		}
+
+		if (operating_voltage < 2.4) {
+			multiple = 18;
+		}
+
+		if (operating_voltage < 2.1) {
+			multiple = 16;
+		}
+
+		return static_cast<uint8_t>(frequency / (multiple * 1000000));
+	}
+
+	inline void EnablePrefetchCache() {
+		this->ACR.bits.DCEN = 1;
+		this->ACR.bits.ICEN = 1;
+		this->ACR.bits.PRFTEN = 1;
+
+		constexpr int sys_clock = RCC::GetSystemClock(HSE_CRYSTAL_FREQ_HZ);
+		constexpr uint8_t latency = FLASH::CalculateFlashLatency(TARGET_SYSTEM_VOLTAGE, sys_clock);
+		this->ACR.bits.LATENCY = latency;
+	}
+};
+
+static_assert(sizeof(FLASH) == 6 * sizeof(reg32_t), "FLASH contains padding bytes.");
+static_assert(std::is_standard_layout<FLASH>::value, "FLASH isn't standard layout.");

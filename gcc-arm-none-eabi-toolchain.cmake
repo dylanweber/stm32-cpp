@@ -5,16 +5,13 @@ set(CMAKE_SYSTEM_PROCESSOR arm)
 # Find compilers
 find_program(CMAKE_C_COMPILER arm-none-eabi-gcc
 	PATHS C:/msys64/mingw64/bin
-	REQUIRED
-	NO_DEFAULT_PATH)
+	REQUIRED)
 find_program(CMAKE_CXX_COMPILER arm-none-eabi-g++
 	PATHS C:/msys64/mingw64/bin
-	REQUIRED
-	NO_DEFAULT_PATH)
+	REQUIRED)
 find_program(CMAKE_ASM_COMPILER arm-none-eabi-gcc
 	PATHS C:/msys64/mingw64/bin
-	REQUIRED
-	NO_DEFAULT_PATH)
+	REQUIRED)
 
 # Always compile statically
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
@@ -25,9 +22,6 @@ add_compile_options(
 	-mcpu=cortex-m4
 	-mfpu=fpv4-sp-d16
 	-mfloat-abi=hard
-
-	-fno-exceptions
-	-fno-unwind-tables
 )
 
 # Set linker flags
@@ -36,9 +30,4 @@ add_link_options(
 	-mcpu=cortex-m4
 	-mfpu=fpv4-sp-d16
 	-mfloat-abi=hard
-
-	-fno-exceptions
-	-fno-unwind-tables
-
-	-nostartfiles
 )
