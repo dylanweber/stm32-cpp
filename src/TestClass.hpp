@@ -1,5 +1,7 @@
 #include <cstdint>
 
+#pragma once
+
 class TestObj {
   private:
 	uint32_t val;

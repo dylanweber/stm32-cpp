@@ -9,6 +9,10 @@
 
 using reg32_t = volatile uint32_t;
 
+/**
+ * @brief Flash registers class
+ *
+ */
 class FLASH {
   private:
 	union {
@@ -63,7 +67,7 @@ class FLASH {
 		this->ACR.bits.ICEN = 1;
 		this->ACR.bits.PRFTEN = 1;
 
-		constexpr int sys_clock = RCC::GetSystemClock(HSE_CRYSTAL_FREQ_HZ);
+		constexpr int sys_clock = RCC::GetSystemClock(RCC::HSE_CRYSTAL_FREQ_HZ);
 		constexpr uint8_t latency = FLASH::CalculateFlashLatency(TARGET_SYSTEM_VOLTAGE, sys_clock);
 		this->ACR.bits.LATENCY = latency;
 	}

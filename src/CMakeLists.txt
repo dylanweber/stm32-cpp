@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.23)
 
 project(stm32-cpp-test LANGUAGES ASM C CXX)
 
+find_package(Doxygen)
+
 set(elf_file ${CMAKE_PROJECT_NAME}.elf)
 set(map_file ${CMAKE_PROJECT_NAME}.map)
 set(hex_file ${CMAKE_PROJECT_NAME}.hex)
@@ -27,8 +29,17 @@ add_executable(${elf_file} ${SRC})
 # Set standard target to C++17
 target_compile_features(${elf_file} PRIVATE cxx_std_17)
 
+# CPU link & compile options
+set(CPU_SETTINGS
+	-mcpu=cortex-m4
+	-mfpu=fpv4-sp-d16 
+	-mfloat-abi=hard
+	-mthumb
+)
+
 # Project compile options
 target_compile_options(${elf_file} PRIVATE
+	# Warnings
 	-Wall
 	-Wextra
 	-Wold-style-cast
@@ -40,11 +51,17 @@ target_compile_options(${elf_file} PRIVATE
 	-Wlogical-op
 	-pedantic
 
-	-fanalyzer
+	# CPU settings
+	${CPU_SETTINGS}
 
+	# Static analysis warnings
+	#-fanalyzer
+
+	# Disable some C++ features
 	-fno-exceptions
 	-fno-unwind-tables
 
+	# Link-time optimizations
 	-flto
 )
 
@@ -54,12 +71,19 @@ target_link_options(${elf_file} PRIVATE
 	LINKER:--cref
 	-T ${linker_script}
 
-	-fanalyzer
+	# CPU settings
+	${CPU_SETTINGS}
 
+	# Static analysis warnings
+	#-fanalyzer
+
+	# Disable some C++ features
 	-fno-exceptions
 	-fno-unwind-tables
 
+	# Do not use compiler-built-in start files
 	-nostartfiles
+	# Link-time optimizations
 	-flto
 )
 
@@ -81,16 +105,8 @@ add_custom_command(
 	COMMAND ${CMAKE_OBJCOPY} --output-target=ihex ${elf_file} ${hex_file}
 	COMMAND ${CMAKE_OBJCOPY} --output-target=binary ${elf_file} ${bin_file}
 	COMMAND ${CMAKE_OBJDUMP} --source --syms --disassemble --demangle ${elf_file} > ${lst_file}
+	COMMAND ${CMAKE_SIZE} --format=berkeley ${elf_file}
 )
-
-# Test
-# add_custom_target(
-# create_file
-# COMMAND echo "Hello"
-# COMMENT "Generating file"
-# )
-
-# add_dependencies(${elf_file} create_file)
 
 # Flash target
 find_program(FLASH_PROG st-flash
@@ -99,5 +115,15 @@ find_program(FLASH_PROG st-flash
 
 if(EXISTS ${FLASH_PROG})
 	add_custom_target(flash
-		COMMAND ${FLASH_PROG} --connect-under-reset write ${bin_file} 0x8000000)
+		COMMAND ${FLASH_PROG} --connect-under-reset write ${bin_file} 0x8000000
+		COMMENT "Flashing binary")
+endif()
+
+# Generate documentation if doing a release build
+if(CMAKE_BUILD_TYPE MATCHES "Release" AND DOXYGEN_FOUND)
+	set(DOXYGEN_GENERATE_HTML YES)
+	set(DOXYGEN_GENERATE_LATEX YES)
+	doxygen_add_docs(${elf_file}_docs 
+		ALL
+		COMMENT "Generating documentation")
 endif()

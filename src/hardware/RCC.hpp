@@ -1,3 +1,5 @@
+#include "GPIO.hpp"
+
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -6,13 +8,12 @@
 
 #pragma once
 
-#define HSE_CRYSTAL_FREQ_HZ 25000000
-#define HSI_CRYSTAL_FREQ_HZ 16000000
-
-#define TARGET_SYSTEM_CLOCK 84000000
-
 using reg32_t = volatile uint32_t;
 
+/**
+ * @brief Reset and clock control registers class
+ *
+ */
 class RCC {
   private:
 	union {
@@ -119,7 +120,27 @@ class RCC {
 			reg32_t TIM2EN : 1;
 		} bits;
 	} APB1ENR;
-	reg32_t APB2ENR;
+	union {
+		reg32_t reg;
+		struct {
+			reg32_t : 13;
+			reg32_t TIM11EN : 1;
+			reg32_t TIM10EN : 1;
+			reg32_t TIM9EN : 1;
+			reg32_t : 1;
+			reg32_t SYSCFGEN : 1;
+			reg32_t SPI4EN : 1;
+			reg32_t SPI1EN : 1;
+			reg32_t SDIOEN : 1;
+			reg32_t : 2;
+			reg32_t ADC1EN : 1;
+			reg32_t : 2;
+			reg32_t USART6EN : 1;
+			reg32_t USART1EN : 1;
+			reg32_t : 3;
+			reg32_t TIM1EN : 1;
+		} bits;
+	} APB2ENR;
 	reg32_t : 32;
 	reg32_t : 32;
 	reg32_t AHB1LPENR;
@@ -140,12 +161,89 @@ class RCC {
 	reg32_t DCKCFGR;
 
   public:
+	/**
+	 * @brief 3 PLL register scaler values
+	 */
+	struct PLLClocks {
+		uint32_t pll_m;
+		uint32_t pll_n;
+		uint32_t pll_p;
+	};
+
+	/**
+	 * @brief Frequency of external oscillator
+	 */
+	static constexpr int HSE_CRYSTAL_FREQ_HZ = 25000000;
+	/**
+	 * @brief Frequency of internal oscillator
+	 */
+	static constexpr int HSI_CRYSTAL_FREQ_HZ = 16000000;
+	/**
+	 * @brief Target CPU frequency
+	 */
+	static constexpr int TARGET_SYSTEM_CLOCK = 84000000;
+
+	/**
+	 * @brief Maximum recommended VCO input frequency
+	 * @note Documented in MCU datasheet PLL electrical characteristics documentation
+	 */
+	static constexpr int VCO_INPUT_FREQUENCY_CEILING = 2000000;
+	/**
+	 * @brief Maximum system clock frequency
+	 * @note Documented in MCU datasheet PLL electrical characteristics documentation
+	 */
+	static constexpr int SYSTEM_CLOCK_FREQUENCY_CEILING = 84000000;
+	/**
+	 * @brief Maximum internal PLL clock frequency
+	 * @note Documented in MCU datasheet PLL electrical characteristics documentation
+	 */
+	static constexpr int PLL_INTERNAL_FREQUENCY_CEILING = 432000000;
+	/**
+	 * @brief Manual timeout value for HSE ready
+	 * 
+	 */
+	static constexpr int HSE_TIMEOUT = 1000;
+
 	RCC();
 
 	void *operator new(std::size_t);
 
 	void EnableExternalSystemClock();
-	void EnableGPIO(int selection);
+
+	/**
+	 * @brief Enables clock signal to specific GPIO peripheral
+	 *
+	 * @param selection GPIO selection enum value
+	 */
+	inline void EnableGPIO(const GPIO::Selection selection) {
+		this->AHB1ENR.reg |= (1 << selection);
+		// switch (selection) {
+		// 	case GPIO::GPIOA:
+		// 		this->AHB1ENR.bits.GPIOAEN = 1;
+		// 		break;
+		// 	case GPIO::GPIOB:
+		// 		this->AHB1ENR.bits.GPIOBEN = 1;
+		// 		break;
+		// 	case GPIO::GPIOC:
+		// 		this->AHB1ENR.bits.GPIOCEN = 1;
+		// 		break;
+		// 	case GPIO::GPIOD:
+		// 		this->AHB1ENR.bits.GPIODEN = 1;
+		// 		break;
+		// 	case GPIO::GPIOE:
+		// 		this->AHB1ENR.bits.GPIOEEN = 1;
+		// 		break;
+		// 	case GPIO::GPIOH:
+		// 		this->AHB1ENR.bits.GPIOHEN = 1;
+		// 		break;
+		// 	default:
+		// 		break;	// Do nothing
+		// }
+	}
+
+	inline void DisableGPIO(const enum GPIO::Selection selection) {
+		this->AHB1ENR.reg &= ~(1 << selection);
+	}
 
 	/**
 	 * @brief Calculate system clock frequency through PLL register values
@@ -166,15 +264,15 @@ class RCC {
 	 *
 	 * @param hs_crystal_freq Input HS clock signal frequency in Hz
 	 * @param target Target system clock frequency
-	 * @return constexpr std::tuple<uint32_t, uint32_t, uint32_t> M, N, and P values in tuple
+	 * @return constexpr struct PLLClocks M, N, and P values in struct
 	 */
-	static constexpr std::tuple<uint32_t, uint32_t, uint32_t>
-	CalculatePLLClocks(uint32_t hs_crystal_freq, uint32_t target) {
+	static constexpr struct PLLClocks CalculatePLLClocks(uint32_t hs_crystal_freq,
+														 uint32_t target) {
 		uint32_t pll_m = 1, optimum_pll_n = 0, optimum_pll_p = 0;
 		int64_t min_diff = INT64_MAX;
 
 		// Calculate PLL M value to satisfy frequency constraints
-		while (hs_crystal_freq / pll_m > 2100000) {
+		while (hs_crystal_freq / pll_m > RCC::VCO_INPUT_FREQUENCY_CEILING) {
 			pll_m++;
 		}
 
@@ -184,7 +282,8 @@ class RCC {
 				// Calculate system clock with crystal, M, N, and P
 				uint32_t clock =
 					RCC::CalculateSysClock(hs_crystal_freq, pll_m, pll_n, (pll_p - 2) / 2);
-				if ((hs_crystal_freq / pll_m) * pll_n < 432000000 && clock < 84000000) {
+				if ((hs_crystal_freq / pll_m) * pll_n < RCC::PLL_INTERNAL_FREQUENCY_CEILING &&
+					clock < RCC::SYSTEM_CLOCK_FREQUENCY_CEILING) {
 					// Calcualte absolute difference between target and calculated clock
 					int64_t diff = (static_cast<int64_t>(target) - static_cast<int64_t>(clock));
 					diff *= ((diff < 0) ? -1 : 1);
@@ -210,14 +309,14 @@ class RCC {
 	 * @return constexpr int System clock frequency
 	 */
 	static constexpr int GetSystemClock(uint32_t hs_crystal_freq) {
-		auto pll_clocks = RCC::CalculatePLLClocks(hs_crystal_freq, TARGET_SYSTEM_CLOCK);
+		auto pll_clocks = RCC::CalculatePLLClocks(hs_crystal_freq, RCC::TARGET_SYSTEM_CLOCK);
 
-		return RCC::CalculateSysClock(hs_crystal_freq, std::get<0>(pll_clocks),
-									  std::get<1>(pll_clocks), std::get<2>(pll_clocks));
+		return RCC::CalculateSysClock(HSE_CRYSTAL_FREQ_HZ, pll_clocks.pll_m, pll_clocks.pll_n,
+									  pll_clocks.pll_p);
 	}
 
 	/**
-	 * @brief Calcualte APB2 clock prescaler
+	 * @brief Calculate APB2 clock prescaler
 	 *
 	 * @param sys_clock Current system clock
 	 * @return constexpr int APB2 prescaler value

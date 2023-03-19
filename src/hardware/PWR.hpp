@@ -5,6 +5,10 @@
 
 using reg32_t = volatile uint32_t;
 
+/**
+ * @brief Power registers class
+ * 
+ */
 class PWR {
   private:
 	union {
@@ -48,8 +52,16 @@ class PWR {
 
 	void *operator new(std::size_t);
 
+	/**
+	 * @brief Set the voltage regulator scale
+	 *  
+	 * @param value Scale value
+	 */
 	inline void SetRegulatorScale(Scale value) {
-		this->CR.bits.VOS = (value == PWR::Scale::DIV2) ? 0x2 : 0x1;
+		this->CR.bits.VOS = (value == PWR::Scale::DIV2) ? 0b10 : 0b01;
+		// while (this->CSR.bits.VOSRDY == 0) {
+		// 	// Do nothing
+		// }
 	}
 };
 

@@ -1,5 +1,5 @@
 {
-	"C_Cpp.intelliSenseEngine": "Default",
+	"C_Cpp.intelliSenseEngine": "default",
 	"cmake.sourceDirectory": "${workspaceFolder}/src",
 	"cmake.buildDirectory": "${workspaceFolder}/build",
 	"cmake.generator": "Ninja"

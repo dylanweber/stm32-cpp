@@ -7,6 +7,10 @@
 using reg32_t = volatile uint32_t;
 using reg16_t = volatile uint16_t;
 
+/**
+ * @brief General purpose input/output registers class
+ * 
+ */
 class GPIO {
   private:
 	union {
@@ -230,8 +234,8 @@ class GPIO {
 	} AFRH;
 
   public:
-	enum gpio_selection { GPIOA = 0, GPIOB = 1, GPIOC = 2, GPIOD = 3, GPIOE = 4, GPIOH = 7 };
-	enum gpio_pin {
+	enum Selection { GPIOA = 0, GPIOB = 1, GPIOC = 2, GPIOD = 3, GPIOE = 4, GPIOH = 7 };
+	enum Pin {
 		PIN0,
 		PIN1,
 		PIN2,
@@ -256,15 +260,24 @@ class GPIO {
 	GPIO();
 
 	void *operator new(std::size_t);
-	void *operator new(std::size_t, enum gpio_selection n);
+	void *operator new(std::size_t, const GPIO::Selection n);
 
-	void SetMode(enum gpio_pin pin_num, GPIO::Mode mode);
-	GPIO::Mode GetMode(enum gpio_pin pin_num);
-	void SetType(enum gpio_pin pin_num, GPIO::Type type);
-	void SetResistor(enum gpio_pin pin_num, enum GPIO::PUPD pupd_type);
-	void EnableOutput(enum gpio_pin pin_num);
-	void DisableOutput(enum gpio_pin pin_num);
-	bool GetOutput(enum gpio_pin pin_num);
+	void SetMode(GPIO::Pin pin_num, GPIO::Mode mode);
+	GPIO::Mode GetMode(GPIO::Pin pin_num);
+	void SetType(GPIO::Pin pin_num, GPIO::Type type);
+	void SetResistor(GPIO::Pin pin_num, GPIO::PUPD pupd_type);
+	void EnableOutput(GPIO::Pin pin_num);
+	void DisableOutput(GPIO::Pin pin_num);
+	bool GetOutput(GPIO::Pin pin_num);
+
+	/**
+	 * @brief Calculates GPIO peripheral enum based on object memory address
+	 *
+	 * @return enum gpio_selection GPIO peripheral
+	 */
+	enum Selection GetGPIO() {
+		return static_cast<GPIO::Selection>((reinterpret_cast<int>(this) & 0xFFFF) / 0x400);
+	}
 };
 
 static_assert(sizeof(GPIO) == 10 * sizeof(reg32_t), "GPIO contains padding bytes.");

@@ -5,14 +5,66 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
+			"cwd": "${workspaceFolder}",
+			"executable": "${workspaceRoot}/build/stm32-cpp-test.elf",
+			"name": "Debug with ST-Util",
+			"request": "launch",
+			"type": "cortex-debug",
+			"runToEntryPoint": "boot_main",
+			"servertype": "stutil",
+			"gdbPath": "C:\\msys64\\mingw64\\bin\\gdb-multiarch.exe",
+			"armToolchainPath": "C:\\msys64\\mingw64\\bin\\",
+			"serverpath": "C:\\msys64\\mingw64\\bin\\st-util.exe",
+			"gdbTarget": "localhost:3333"
+		},
+		{
+			"cwd": "${workspaceFolder}",
+			"executable": "${workspaceRoot}/build/stm32-cpp-test.elf",
+			"name": "Debug with OpenOCD",
+			"request": "launch",
+			"type": "cortex-debug",
+			"runToEntryPoint": "boot_main",
+			"servertype": "openocd", 
+			"gdbPath": "C:\\msys64\\mingw64\\bin\\gdb-multiarch.exe",
+			"armToolchainPath": "C:\\msys64\\mingw64\\bin\\",
+			"serverpath": "C:\\msys64\\mingw64\\bin\\openocd.exe",
+			"svdFile": "C:\\Program Files\\STM32CubeIDE_1.10.1\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.productdb.debug_2.0.300.202204011209\\resources\\cmsis\\STMicroelectronics_CMSIS_SVD\\STM32F401.svd",
+			"configFiles": [
+				"interface/stlink.cfg",
+				"target/stm32f4x.cfg"
+			]
+		},
+		{
+			"type": "cortex-debug",
+			"request": "launch",
+			"name": "Debug with J-Link",
+			"cwd": "${workspaceRoot}",
+			"executable": "${workspaceRoot}/build/stm32-cpp-test.elf",
+			"servertype": "jlink",
+			"serverpath": "C:\\Program Files\\SEGGER\\JLink\\JLinkGDBServer.exe",
+			"device": "STM32F401CC",
+			"interface": "swd",
+			"gdbPath": "C:\\msys64\\mingw64\\bin\\gdb-multiarch.exe",
+			"svdFile": "C:\\Program Files\\STM32CubeIDE_1.10.1\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.productdb.debug_2.0.300.202204011209\\resources\\cmsis\\STMicroelectronics_CMSIS_SVD\\STM32F401.svd"
+		},{
 			"type": "cppdbg",
 			"request": "launch",
-			"name": "(gdb) Attach",
+			"name": "(gdb) Attach J-Link",
 			"cwd": "${workspaceRoot}",
 			"program": "${workspaceRoot}/build/stm32-cpp-test.elf",
 			"MIMode": "gdb",
-			"miDebuggerServerAddress": "localhost:4242",
-			"miDebuggerPath": "C:\\msys64\\mingw64\\bin\\arm-none-eabi-gdb.exe"
+			"miDebuggerServerAddress": "localhost:2331",
+			"miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb-multiarch.exe"
+		},
+		{
+			"type": "cppdbg",
+			"request": "launch",
+			"name": "(gdb) Attach st-util",
+			"cwd": "${workspaceRoot}",
+			"program": "${workspaceRoot}/build/stm32-cpp-test.elf",
+			"MIMode": "gdb",
+			"miDebuggerServerAddress": "localhost:3333",
+			"miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb-multiarch.exe"
 		}
 	]
 }
