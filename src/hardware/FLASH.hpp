@@ -4,6 +4,7 @@
 #include <type_traits>
 
 #pragma once
+#pragma pack(1)
 
 #define TARGET_SYSTEM_VOLTAGE 3.3f
 
@@ -27,7 +28,7 @@ class FLASH {
 			reg32_t : 4;
 			reg32_t LATENCY : 4;
 		} bits;
-	} ACR;
+	} ACR ;
 	reg32_t KEYR;
 	reg32_t OPTKEYR;
 	reg32_t SR;

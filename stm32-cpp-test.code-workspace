@@ -8,12 +8,16 @@
 		"C_Cpp.intelliSenseEngine": "default",
 		"cmake.sourceDirectory": "${workspaceFolder}/src",
 		"cmake.buildDirectory": "${workspaceFolder}/build",
+		"cmake.cmakePath": "C:\\msys64\\ucrt64\\bin\\cmake.exe",
 		"cmake.generator": "Ninja",
 		"cmake.environment": {
-			"PATH": "C:\\msys64\\mingw64\\bin;${env:PATH}"
+			"PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
 		},
+		"cmake.additionalCompilerSearchDirs": [
+			"C:\\msys64\\ucrt64\\bin"
+		],
 		"terminal.integrated.profiles.windows": {
-			"MinGW64 Bash": {
+			"MinGW64 UCRT Bash": {
 				"path": "C:\\msys64\\usr\\bin\\bash.exe",
 				"args": [
 					"--login",
@@ -21,17 +25,17 @@
 				],
 				"env": {
 					"CHERE_INVOKING": "1",
-					"MSYSTEM": "MINGW64"
+					"MSYSTEM": "UCRT64"
 				}
 			},
 			"MinGW64 CMD": {
 				"path": "C:\\WINDOWS\\system32\\cmd.exe",
 				"env": {
-					"PATH": "C:\\msys64\\mingw64\\bin;${env:PATH}"
+					"PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
 				}
 			}
 		},
-		"terminal.integrated.defaultProfile.windows": "MinGW64 Bash",
+		"terminal.integrated.defaultProfile.windows": "MinGW64 UCRT Bash",
 		"files.associations": {
 			"type_traits": "cpp",
 			"array": "cpp",

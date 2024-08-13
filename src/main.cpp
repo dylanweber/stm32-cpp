@@ -21,11 +21,11 @@ int boot_main() {
 
 	while (true) {
 		gpioc.EnableOutput(GPIO::PIN13);
-		for (std::size_t i = 0; i < 2000000; i++) {
+		for (std::size_t i = 0; i < 20000000; i++) {
 			//  Do nothing
 		}
 		gpioc.DisableOutput(GPIO::PIN13);
-		for (std::size_t i = 0; i < 2000000; i++) {
+		for (std::size_t i = 0; i < 20000000; i++) {
 			// Do nothing
 		}
 	}

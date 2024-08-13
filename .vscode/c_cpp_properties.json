@@ -3,7 +3,8 @@
         {
             "name": "STM32",
             "intelliSenseMode": "gcc-arm",
-            "compilerPath": "C:\\msys64\\mingw64\\bin\\arm-none-eabi-gcc.exe",
+            "compilerPath": "C:\\msys64\\ucrt64\\bin\\arm-none-eabi-g++.exe",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
             "configurationProvider": "ms-vscode.cmake-tools"
         }
     ],

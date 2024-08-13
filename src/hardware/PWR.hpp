@@ -2,12 +2,13 @@
 #include <type_traits>
 
 #pragma once
+#pragma pack(1)
 
 using reg32_t = volatile uint32_t;
 
 /**
  * @brief Power registers class
- * 
+ *
  */
 class PWR {
   private:
@@ -31,20 +32,20 @@ class PWR {
 		} bits;
 	} CR;
 	union {
-        reg32_t reg;
-        struct {
-            reg32_t : 17;
-            reg32_t VOSRDY : 1;
-            reg32_t : 4;
-            reg32_t BRE : 1;
-            reg32_t EWUP : 1;
-            reg32_t : 4;
-            reg32_t BRR : 1;
-            reg32_t PVDO : 1;
-            reg32_t SBF : 1;
-            reg32_t WUF : 1;
-        } bits;
-    } CSR;
+		reg32_t reg;
+		struct {
+			reg32_t : 17;
+			reg32_t VOSRDY : 1;
+			reg32_t : 4;
+			reg32_t BRE : 1;
+			reg32_t EWUP : 1;
+			reg32_t : 4;
+			reg32_t BRR : 1;
+			reg32_t PVDO : 1;
+			reg32_t SBF : 1;
+			reg32_t WUF : 1;
+		} bits;
+	} CSR;
 
   public:
 	enum class Scale { DIV3, DIV2 };
@@ -54,7 +55,7 @@ class PWR {
 
 	/**
 	 * @brief Set the voltage regulator scale
-	 *  
+	 *
 	 * @param value Scale value
 	 */
 	inline void SetRegulatorScale(Scale value) {

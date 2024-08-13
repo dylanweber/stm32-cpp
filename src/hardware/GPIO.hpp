@@ -3,13 +3,14 @@
 #include <type_traits>
 
 #pragma once
+#pragma pack(1)
 
 using reg32_t = volatile uint32_t;
 using reg16_t = volatile uint16_t;
 
 /**
  * @brief General purpose input/output registers class
- * 
+ *
  */
 class GPIO {
   private:

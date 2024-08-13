@@ -7,6 +7,7 @@
 #include <type_traits>
 
 #pragma once
+#pragma pack(1)
 
 using reg32_t = volatile uint32_t;
 
@@ -16,6 +17,21 @@ using reg32_t = volatile uint32_t;
  */
 class RCC {
   private:
+	union pllcfgr_t {
+		reg32_t reg;
+		struct {
+			reg32_t : 4;
+			reg32_t PLLQ : 4;
+			reg32_t : 1;
+			reg32_t PLLSRC : 1;
+			reg32_t : 4;
+			reg32_t PLLP : 2;
+			reg32_t : 1;
+			reg32_t PLLN : 9;
+			reg32_t PLLM : 6;
+		} bits;
+	};
+
 	union {
 		reg32_t reg;
 		struct {
@@ -36,20 +52,7 @@ class RCC {
 			reg32_t HSION : 1;
 		} bits;
 	} CR;
-	union {
-		reg32_t reg;
-		struct {
-			reg32_t : 4;
-			reg32_t PLLQ : 4;
-			reg32_t : 1;
-			reg32_t PLLSRC : 1;
-			reg32_t : 4;
-			reg32_t PLLP : 2;
-			reg32_t : 1;
-			reg32_t PLLN : 9;
-			reg32_t PLLM : 6;
-		} bits;
-	} PLLCFGR;
+	pllcfgr_t PLLCFGR;
 	union {
 		reg32_t reg;
 		struct {
@@ -200,7 +203,7 @@ class RCC {
 	static constexpr int PLL_INTERNAL_FREQUENCY_CEILING = 432000000;
 	/**
 	 * @brief Manual timeout value for HSE ready
-	 * 
+	 *
 	 */
 	static constexpr int HSE_TIMEOUT = 1000;
 

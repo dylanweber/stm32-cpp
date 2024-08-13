@@ -110,7 +110,8 @@ add_custom_command(
 
 # Flash target
 find_program(FLASH_PROG st-flash
-	PATHS C:/msys64/mingw64/bin
+	PATHS C:/msys64/ucrt64/bin
+		  C:/msys64/mingw64/bin
 )
 
 if(EXISTS ${FLASH_PROG})

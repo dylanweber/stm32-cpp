@@ -4,16 +4,20 @@ set(CMAKE_SYSTEM_PROCESSOR arm)
 
 # Find compilers
 find_program(CMAKE_C_COMPILER arm-none-eabi-gcc
-	PATHS C:/msys64/mingw64/bin
+	PATHS C:/msys64/ucrt64/bin
+		  C:/msys64/mingw64/bin
 	REQUIRED)
 find_program(CMAKE_CXX_COMPILER arm-none-eabi-g++
-	PATHS C:/msys64/mingw64/bin
+	PATHS C:/msys64/ucrt64/bin
+		  C:/msys64/mingw64/bin
 	REQUIRED)
 find_program(CMAKE_ASM_COMPILER arm-none-eabi-gcc
-	PATHS C:/msys64/mingw64/bin
+	PATHS C:/msys64/ucrt64/bin
+		  C:/msys64/mingw64/bin
 	REQUIRED)
 find_program(CMAKE_SIZE arm-none-eabi-size
-	PATHS C:/msys64/mingw64/bin
+	PATHS C:/msys64/ucrt64/bin
+		  C:/msys64/mingw64/bin
 	REQUIRED)
 
 # Always compile statically
