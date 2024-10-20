@@ -20,54 +20,54 @@ class RCC {
 	union pllcfgr_t {
 		reg32_t reg;
 		struct {
-			reg32_t : 4;
-			reg32_t PLLQ : 4;
-			reg32_t : 1;
-			reg32_t PLLSRC : 1;
-			reg32_t : 4;
-			reg32_t PLLP : 2;
-			reg32_t : 1;
-			reg32_t PLLN : 9;
 			reg32_t PLLM : 6;
+			reg32_t PLLN : 9;
+			reg32_t : 1;
+			reg32_t PLLP : 2;
+			reg32_t : 4;
+			reg32_t PLLSRC : 1;
+			reg32_t : 1;
+			reg32_t PLLQ : 4;
+			reg32_t : 4;
 		} bits;
 	};
 
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 4;
-			reg32_t PLLI2SRDY : 1;
-			reg32_t PLLI2SON : 1;
-			reg32_t PLLRDY : 1;
-			reg32_t PLLON : 1;
-			reg32_t : 4;
-			reg32_t CSSON : 1;
-			reg32_t HSEBYP : 1;
-			reg32_t HSERDY : 1;
-			reg32_t HSEON : 1;
-			reg32_t HSICAL : 8;
-			reg32_t HSITRIM : 5;
-			reg32_t : 1;
-			reg32_t HSIRDY : 1;
 			reg32_t HSION : 1;
+			reg32_t HSIRDY : 1;
+			reg32_t : 1;
+			reg32_t HSITRIM : 5;
+			reg32_t HSICAL : 8;
+			reg32_t HSEON : 1;
+			reg32_t HSERDY : 1;
+			reg32_t HSEBYP : 1;
+			reg32_t CSSON : 1;
+			reg32_t : 4;
+			reg32_t PLLON : 1;
+			reg32_t PLLRDY : 1;
+			reg32_t PLLI2SON : 1;
+			reg32_t PLLI2SRDY : 1;
+			reg32_t : 4;
 		} bits;
 	} CR;
 	pllcfgr_t PLLCFGR;
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t MCO2 : 2;
-			reg32_t MCO2PRE : 3;
-			reg32_t MCO1PRE : 3;
-			reg32_t I2SSRC : 1;
-			reg32_t MCO1 : 2;
-			reg32_t RTCPRE : 5;
-			reg32_t PPRE2 : 3;
-			reg32_t PPRE1 : 3;
-			reg32_t : 2;
-			reg32_t HPRE : 4;
-			reg32_t SWS : 2;
 			reg32_t SW : 2;
+			reg32_t SWS : 2;
+			reg32_t HPRE : 4;
+			reg32_t : 2;
+			reg32_t PPRE1 : 3;
+			reg32_t PPRE2 : 3;
+			reg32_t RTCPRE : 5;
+			reg32_t MCO1 : 2;
+			reg32_t I2SSRC : 1;
+			reg32_t MCO1PRE : 3;
+			reg32_t MCO2PRE : 3;
+			reg32_t MCO2 : 2;
 		} bits;
 	} CFGR;
 	reg32_t CIR;
@@ -82,19 +82,19 @@ class RCC {
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 9;
-			reg32_t DMA2EN : 1;
-			reg32_t DMA1EN : 1;
-			reg32_t : 8;
-			reg32_t CRCEN : 1;
-			reg32_t : 4;
-			reg32_t GPIOHEN : 1;
-			reg32_t : 2;
-			reg32_t GPIOEEN : 1;
-			reg32_t GPIODEN : 1;
-			reg32_t GPIOCEN : 1;
-			reg32_t GPIOBEN : 1;
 			reg32_t GPIOAEN : 1;
+			reg32_t GPIOBEN : 1;
+			reg32_t GPIOCEN : 1;
+			reg32_t GPIODEN : 1;
+			reg32_t GPIOEEN : 1;
+			reg32_t : 2;
+			reg32_t GPIOHEN : 1;
+			reg32_t : 4;
+			reg32_t CRCEN : 1;
+			reg32_t : 8;
+			reg32_t DMA1EN : 1;
+			reg32_t DMA2EN : 1;
+			reg32_t : 9;
 		} bits;
 	} AHB1ENR;
 	reg32_t AHB2ENR;
@@ -103,45 +103,45 @@ class RCC {
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 3;
-			reg32_t PWREN : 1;
-			reg32_t : 4;
-			reg32_t I2C3EN : 1;
-			reg32_t I2C2EN : 1;
-			reg32_t I2C1EN : 1;
-			reg32_t : 3;
-			reg32_t USART2EN : 1;
-			reg32_t : 1;
-			reg32_t SPI3EN : 1;
-			reg32_t SPI2EN : 1;
-			reg32_t : 2;
-			reg32_t WWDGEN : 1;
-			reg32_t : 7;
-			reg32_t TIM5EN : 1;
-			reg32_t TIM4EN : 1;
-			reg32_t TIM3EN : 1;
 			reg32_t TIM2EN : 1;
+			reg32_t TIM3EN : 1;
+			reg32_t TIM4EN : 1;
+			reg32_t TIM5EN : 1;
+			reg32_t : 7;
+			reg32_t WWDGEN : 1;
+			reg32_t : 2;
+			reg32_t SPI2EN : 1;
+			reg32_t SPI3EN : 1;
+			reg32_t : 1;
+			reg32_t USART2EN : 1;
+			reg32_t : 3;
+			reg32_t I2C1EN : 1;
+			reg32_t I2C2EN : 1;
+			reg32_t I2C3EN : 1;
+			reg32_t : 4;
+			reg32_t PWREN : 1;
+			reg32_t : 3;
 		} bits;
 	} APB1ENR;
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 13;
-			reg32_t TIM11EN : 1;
-			reg32_t TIM10EN : 1;
-			reg32_t TIM9EN : 1;
-			reg32_t : 1;
-			reg32_t SYSCFGEN : 1;
-			reg32_t SPI4EN : 1;
-			reg32_t SPI1EN : 1;
-			reg32_t SDIOEN : 1;
+			reg32_t TIM1EN : 1;
+			reg32_t : 3;
+			reg32_t USART1EN : 1;
+			reg32_t USART6EN : 1;
 			reg32_t : 2;
 			reg32_t ADC1EN : 1;
 			reg32_t : 2;
-			reg32_t USART6EN : 1;
-			reg32_t USART1EN : 1;
-			reg32_t : 3;
-			reg32_t TIM1EN : 1;
+			reg32_t SDIOEN : 1;
+			reg32_t SPI1EN : 1;
+			reg32_t SPI4EN : 1;
+			reg32_t SYSCFGEN : 1;
+			reg32_t : 1;
+			reg32_t TIM9EN : 1;
+			reg32_t TIM10EN : 1;
+			reg32_t TIM11EN : 1;
+			reg32_t : 13;
 		} bits;
 	} APB2ENR;
 	reg32_t : 32;
@@ -208,8 +208,6 @@ class RCC {
 	static constexpr int HSE_TIMEOUT = 1000;
 
 	RCC();
-
-	void *operator new(std::size_t);
 
 	void EnableExternalSystemClock();
 

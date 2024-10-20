@@ -8,3 +8,10 @@
 // GPIO gpioa __attribute__((section(".gpioa_reg")));
 // GPIO gpiob __attribute__((section(".gpiob_reg")));
 // GPIO gpioc __attribute__((section(".gpioc_reg")));
+
+extern GPIO *g_GPIOA;
+extern GPIO *g_GPIOB;
+extern GPIO *g_GPIOC;
+extern RCC *g_RCC;
+extern FLASH *g_FLASH;
+extern PWR *g_PWR;

@@ -19,6 +19,7 @@ find_file(linker_script STM32F401CCU6.ld
 set(SRC main.cpp
 	TestClass.cpp
 	hardware/startup.cpp
+	hardware/hardware.cpp
 	hardware/GPIO.cpp
 	hardware/RCC.cpp
 	hardware/PWR.cpp
@@ -54,12 +55,17 @@ target_compile_options(${elf_file} PRIVATE
 	# CPU settings
 	${CPU_SETTINGS}
 
-	# Static analysis warnings
-	#-fanalyzer
+	# Enable exceptions
+	-fexceptions
 
 	# Disable some C++ features
-	-fno-exceptions
-	-fno-unwind-tables
+	-fno-rtti
+
+	# Link with no default libraries
+	# --specs=nano.specs
+	
+	-fdata-sections
+	-ffunction-sections
 
 	# Link-time optimizations
 	-flto
@@ -74,17 +80,26 @@ target_link_options(${elf_file} PRIVATE
 	# CPU settings
 	${CPU_SETTINGS}
 
-	# Static analysis warnings
-	#-fanalyzer
+	# Enable exceptions
+	-fexceptions
 
 	# Disable some C++ features
-	-fno-exceptions
-	-fno-unwind-tables
+	-fno-rtti
+
+	# Link with no default libraries
+	# --specs=nano.specs
+	LINKER:--warn-unresolved-symbols
+	LINKER:--gc-sections
 
 	# Do not use compiler-built-in start files
 	-nostartfiles
 	# Link-time optimizations
 	-flto
+)
+
+target_link_libraries(${elf_file} PRIVATE
+	gcc
+	c
 )
 
 # Set linker script as target dependency

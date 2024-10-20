@@ -1,0 +1,52 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "msys2-ucrt64-config",
+            "generator": "Ninja",
+            "environment": {
+                "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\ucrt64\\bin\\site_perl\\5.38.2;C:\\msys64\\ucrt64\\bin\\vendor_perl;C:\\ucrt64\\bin\\core_perl;C:\\msys64\\usr\\bin;C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WIndowsPowerShell\\v1.0\\;$penv{path}",
+                "MSYSTEM": "UCRT64",
+                "MSYSTEM_PREFIX": "/ucrt64"
+            },
+            "toolchainFile": "${sourceParentDir}/gcc-arm-none-eabi-toolchain.cmake",
+            "hidden": true
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug",
+            "binaryDir": "${sourceParentDir}/build/${presetName}",
+            "inherits": [
+                "msys2-ucrt64-config"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release",
+            "binaryDir": "${sourceParentDir}/build/${presetName}",
+            "inherits": [
+                "msys2-ucrt64-config"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug",
+            "displayName": "Debug",
+            "configurePreset": "debug",
+            "inheritConfigureEnvironment": true
+        },
+        {
+            "name": "release",
+            "displayName": "Release",
+            "configurePreset": "release",
+            "inheritConfigureEnvironment": true
+        }
+    ]
+}

@@ -19,14 +19,14 @@ class FLASH {
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 19;
-			reg32_t DCRST : 1;
-			reg32_t ICRST : 1;
-			reg32_t DCEN : 1;
-			reg32_t ICEN : 1;
-			reg32_t PRFTEN : 1;
-			reg32_t : 4;
 			reg32_t LATENCY : 4;
+			reg32_t : 4;
+			reg32_t PRFTEN : 1;
+			reg32_t ICEN : 1;
+			reg32_t DCEN : 1;
+			reg32_t ICRST : 1;
+			reg32_t DCRST : 1;
+			reg32_t : 19;
 		} bits;
 	} ACR ;
 	reg32_t KEYR;
@@ -37,8 +37,6 @@ class FLASH {
 
   public:
 	FLASH();
-
-	void *operator new(std::size_t);
 
 	static constexpr uint8_t CalculateFlashLatency(float operating_voltage, int frequency) {
 		int multiple = 0;

@@ -1,6 +1,0 @@
-[
-	{
-		"name": "MinGW-w64 ARM None EABI GCC",
-		"toolchainFile": "../gcc-arm-none-eabi-toolchain.cmake"
-	}
-]

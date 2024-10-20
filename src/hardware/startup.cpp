@@ -1,5 +1,8 @@
+#include <array>
 #include <cstddef>
+#include <cstdint>
 #include <cstring>
+#include <exception>
 
 /*
  * External definitions from linker for stack, BSS, data, and initialization/constructor
@@ -25,7 +28,7 @@ namespace Startup {
  * @brief Default interrupt handler for interrupt vector table
  *
  */
-void Default_Handler();
+[[noreturn]] void Default_Handler() noexcept;
 /**
  * @brief Goes through all startup initialization, including:
  *  -- Copies initialization values from flash to RAM
@@ -69,7 +72,7 @@ void Startup::Initialize() {
 		__init_array_start[i]();
 }
 
-void Startup::Default_Handler() {
+[[noreturn]] void Startup::Default_Handler() noexcept {
 	while (true) {
 		// Do nothing
 	}
@@ -178,3 +181,46 @@ extern "C" void (*const vectors[])(void)
 												  Startup::Default_Handler,
 												  Startup::Default_Handler,
 												  Startup::Default_Handler};
+
+namespace __cxxabiv1 {
+
+std::terminate_handler __terminate_handler = Startup::Default_Handler;
+
+}
+
+extern "C" {
+
+std::array<std::uint8_t, 256> exception_storage{};
+std::array<std::uint8_t, 256> sbrk_storage{};
+
+void *__cxa_allocate_exception([[maybe_unused]] unsigned int p_size) noexcept {
+	static constexpr size_t offset = 128;
+	return exception_storage.data() + offset;
+}
+
+void __cxa_free_exception([[maybe_unused]] void *ptr) noexcept {
+	// Do nothing
+}
+
+void _exit([[maybe_unused]] int code) noexcept {
+	Startup::Default_Handler();
+}
+
+int _getpid_r() noexcept {
+	return 0;
+}
+
+int _kill_r() noexcept {
+	Startup::Default_Handler();
+	return -1;
+}
+
+void *_sbrk(int incr) noexcept {
+	static std::uint8_t *storage_ptr = sbrk_storage.begin();
+
+	storage_ptr += incr;
+
+	return storage_ptr;
+}
+
+} // extern "C"

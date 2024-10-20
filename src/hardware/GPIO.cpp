@@ -7,35 +7,6 @@ GPIO::GPIO() {
 }
 
 /**
- * @brief Return memory pointing to GPIOA
- * 
- * @return void* GPIOA memory pointer
- */
-void *GPIO::operator new(std::size_t) {
-	// Enable GPIOA clock
-	RCC &rcc = *new RCC();
-	rcc.EnableGPIO(GPIO::GPIOA);
-
-	// Return GPIOA address
-	return reinterpret_cast<void *>(0x40020000);
-}
-
-/**
- * @brief Return memory pointing to GPIOn
- * 
- * @param n Which GPIO peripheral to point to
- * @return void* GPIOn memory pointer
- */
-void *GPIO::operator new(std::size_t, const GPIO::Selection n) {
-	RCC &rcc = *new RCC();
-	rcc.EnableGPIO(n);
-
-	// Return GPIO address
-	auto address = 0x40020000 + n * 0x400;
-	return reinterpret_cast<void *>(address);
-}
-
-/**
  * @brief Sets pin mode for GPIO pin
  *
  * @param pin_num Pin number enum

@@ -3,18 +3,10 @@
 #include "FLASH.hpp"
 #include "GPIO.hpp"
 #include "PWR.hpp"
+#include "hardware.hpp"
 
 RCC::RCC() {
 	// Do nothing
-}
-
-/**
- * @brief Returns memory pointing to RCC
- *
- * @return void* RCC memory pointer
- */
-void *RCC::operator new(std::size_t) {
-	return reinterpret_cast<void *>(0x40023800);
 }
 
 /**
@@ -23,24 +15,20 @@ void *RCC::operator new(std::size_t) {
  *
  */
 void RCC::EnableExternalSystemClock() {
-	size_t timeout = 0;
-
-	// Enable flash prefetch & caches
-	FLASH &flash = *new FLASH();
-	flash.EnablePrefetchCache();
-
-	// Configure voltage regulator scaling
-	PWR &power = *new PWR();
-	power.SetRegulatorScale(PWR::Scale::DIV2);
-
 	// Enable HSE
 	this->CR.bits.HSEON = 1;
-	while (this->CR.bits.HSERDY != 0b1 || timeout < this->HSE_TIMEOUT) {
-		timeout++;
+	while (this->CR.bits.HSERDY != 0b1) {
+		// Do nothing
 	}
 
 	// Enable power controller
 	this->APB1ENR.bits.PWREN = 1;
+
+	// Configure voltage regulator scaling
+	g_PWR->SetRegulatorScale(PWR::Scale::DIV2);
+
+	// Enable flash prefetch & caches
+	g_FLASH->EnablePrefetchCache();
 
 	// Calculate actual system clock
 	constexpr auto pll_clocks =
@@ -55,7 +43,7 @@ void RCC::EnableExternalSystemClock() {
 	this->CFGR.bits.PPRE2 = 0b000;
 
 	// Enable system config click
-	this->APB2ENR.bits.SYSCFGEN = 1;
+	// this->APB2ENR.bits.SYSCFGEN = 1;
 
 	// Disable PLL
 	this->CR.bits.PLLON = 0;

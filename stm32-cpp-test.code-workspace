@@ -7,15 +7,7 @@
 	"settings": {
 		"C_Cpp.intelliSenseEngine": "default",
 		"cmake.sourceDirectory": "${workspaceFolder}/src",
-		"cmake.buildDirectory": "${workspaceFolder}/build",
 		"cmake.cmakePath": "C:\\msys64\\ucrt64\\bin\\cmake.exe",
-		"cmake.generator": "Ninja",
-		"cmake.environment": {
-			"PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
-		},
-		"cmake.additionalCompilerSearchDirs": [
-			"C:\\msys64\\ucrt64\\bin"
-		],
 		"terminal.integrated.profiles.windows": {
 			"MinGW64 UCRT Bash": {
 				"path": "C:\\msys64\\usr\\bin\\bash.exe",
@@ -31,33 +23,12 @@
 			"MinGW64 CMD": {
 				"path": "C:\\WINDOWS\\system32\\cmd.exe",
 				"env": {
-					"PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+					"PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\ucrt64\\bin\\site_perl\\5.38.2;C:\\msys64\\ucrt64\\bin\\vendor_perl;C:\\ucrt64\\bin\\core_perl;C:\\msys64\\usr\\bin;C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WIndowsPowerShell\\v1.0\\"
 				}
 			}
 		},
 		"terminal.integrated.defaultProfile.windows": "MinGW64 UCRT Bash",
-		"files.associations": {
-			"type_traits": "cpp",
-			"array": "cpp",
-			"atomic": "cpp",
-			"cmath": "cpp",
-			"compare": "cpp",
-			"concepts": "cpp",
-			"cstdarg": "cpp",
-			"cstddef": "cpp",
-			"cstdint": "cpp",
-			"cstdio": "cpp",
-			"cstdlib": "cpp",
-			"cstring": "cpp",
-			"exception": "cpp",
-			"tuple": "cpp",
-			"utility": "cpp",
-			"initializer_list": "cpp",
-			"limits": "cpp",
-			"new": "cpp",
-			"*.tcc": "cpp",
-			"typeinfo": "cpp"
-		},
+		"cortex-debug.armToolchainPath": "C:\\msys64\\ucrt64\\bin",
 		"cortex-debug.variableUseNaturalFormat": false
 	}
 }

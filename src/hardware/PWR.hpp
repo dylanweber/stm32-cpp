@@ -15,43 +15,42 @@ class PWR {
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 16;
-			reg32_t VOS : 2;
-			reg32_t ADCDC1 : 1;
-			reg32_t : 1;
-			reg32_t MRLVDS : 1;
-			reg32_t LPLVDS : 1;
-			reg32_t FPDS : 1;
-			reg32_t DBP : 1;
-			reg32_t PLS : 3;
-			reg32_t PVDE : 1;
-			reg32_t CSBF : 1;
-			reg32_t CWUF : 1;
-			reg32_t PDDS : 1;
 			reg32_t LPDS : 1;
+			reg32_t PDDS : 1;
+			reg32_t CWUF : 1;
+			reg32_t CSBF : 1;
+			reg32_t PVDE : 1;
+			reg32_t PLS : 3;
+			reg32_t DBP : 1;
+			reg32_t FPDS : 1;
+			reg32_t LPLVDS : 1;
+			reg32_t MRLVDS : 1;
+			reg32_t : 1;
+			reg32_t ADCDC1 : 1;
+			reg32_t VOS : 2;
+			reg32_t : 16;
 		} bits;
 	} CR;
 	union {
 		reg32_t reg;
 		struct {
-			reg32_t : 17;
-			reg32_t VOSRDY : 1;
-			reg32_t : 4;
-			reg32_t BRE : 1;
-			reg32_t EWUP : 1;
-			reg32_t : 4;
-			reg32_t BRR : 1;
-			reg32_t PVDO : 1;
-			reg32_t SBF : 1;
 			reg32_t WUF : 1;
+			reg32_t SBF : 1;
+			reg32_t PVDO : 1;
+			reg32_t BRR : 1;
+			reg32_t : 4;
+			reg32_t EWUP : 1;
+			reg32_t BRE : 1;
+			reg32_t : 4;
+			reg32_t VOSRDY : 1;
+			reg32_t : 17;
 		} bits;
 	} CSR;
 
   public:
 	enum class Scale { DIV3, DIV2 };
-	PWR();
 
-	void *operator new(std::size_t);
+	PWR();
 
 	/**
 	 * @brief Set the voltage regulator scale
@@ -60,9 +59,6 @@ class PWR {
 	 */
 	inline void SetRegulatorScale(Scale value) {
 		this->CR.bits.VOS = (value == PWR::Scale::DIV2) ? 0b10 : 0b01;
-		// while (this->CSR.bits.VOSRDY == 0) {
-		// 	// Do nothing
-		// }
 	}
 };
 
