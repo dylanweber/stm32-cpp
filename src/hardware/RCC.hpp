@@ -30,6 +30,12 @@ class RCC {
 			reg32_t PLLQ : 4;
 			reg32_t : 4;
 		} bits;
+
+		pllcfgr_t &operator=(const pllcfgr_t& other)
+		{
+			this->reg = other.reg;
+			return *this;
+		}
 	};
 
 	union {
@@ -317,12 +323,12 @@ class RCC {
 	}
 
 	/**
-	 * @brief Calculate APB2 clock prescaler
+	 * @brief Calculate APB1 clock prescaler
 	 *
 	 * @param sys_clock Current system clock
-	 * @return constexpr int APB2 prescaler value
+	 * @return constexpr int APB1 prescaler value
 	 */
-	static constexpr int CalculateLSAPB2Prescaler(uint32_t sys_clock) {
+	static constexpr int CalculateLSAPB1Prescaler(uint32_t sys_clock) {
 		int divisor = 1;
 
 		while (sys_clock / divisor > 42000000) {

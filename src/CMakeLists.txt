@@ -28,7 +28,7 @@ set(SRC main.cpp
 add_executable(${elf_file} ${SRC})
 
 # Set standard target to C++17
-target_compile_features(${elf_file} PRIVATE cxx_std_17)
+target_compile_features(${elf_file} PRIVATE cxx_std_20)
 
 # CPU link & compile options
 set(CPU_SETTINGS
@@ -116,7 +116,6 @@ set_property(
 add_custom_command(
 	TARGET ${elf_file} POST_BUILD
 	BYPRODUCTS ${hex_file} ${bin_file} ${lst_file}
-	MAIN_DEPENDENCY ${elf_file}
 	COMMAND ${CMAKE_OBJCOPY} --output-target=ihex ${elf_file} ${hex_file}
 	COMMAND ${CMAKE_OBJCOPY} --output-target=binary ${elf_file} ${bin_file}
 	COMMAND ${CMAKE_OBJDUMP} --source --syms --disassemble --demangle ${elf_file} > ${lst_file}

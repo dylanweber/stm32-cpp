@@ -37,13 +37,13 @@ void RCC::EnableExternalSystemClock() {
 													  pll_clocks.pll_n, pll_clocks.pll_p);
 
 	// Set APB scalers
-	constexpr auto lsapb2_prescaler = RCC::CalculateLSAPB2Prescaler(sys_clock);
+	constexpr auto lsapb1_prescaler = RCC::CalculateLSAPB1Prescaler(sys_clock);
 	this->CFGR.bits.HPRE = 0b000;
-	this->CFGR.bits.PPRE1 = lsapb2_prescaler;
+	this->CFGR.bits.PPRE1 = lsapb1_prescaler;
 	this->CFGR.bits.PPRE2 = 0b000;
 
 	// Enable system config click
-	// this->APB2ENR.bits.SYSCFGEN = 1;
+	this->APB2ENR.bits.SYSCFGEN = 1;
 
 	// Disable PLL
 	this->CR.bits.PLLON = 0;
@@ -51,14 +51,16 @@ void RCC::EnableExternalSystemClock() {
 		// Do nothing
 	}
 
-	// Set PLL scalers
-	this->PLLCFGR.bits.PLLM = pll_clocks.pll_m;
-	this->PLLCFGR.bits.PLLN = pll_clocks.pll_n;
-	this->PLLCFGR.bits.PLLP = pll_clocks.pll_p;
-	this->PLLCFGR.bits.PLLQ = 4;
-
-	// Set PLL source
-	this->PLLCFGR.bits.PLLSRC = 1;
+	// Set PLL scalers and PLL source
+	this->PLLCFGR = pllcfgr_t{
+		.bits = {
+			.PLLM = pll_clocks.pll_m,
+			.PLLN = pll_clocks.pll_n,
+			.PLLP = pll_clocks.pll_p,
+			.PLLSRC = 1,
+			.PLLQ = 4
+		}
+	};
 
 	// Enable PLL
 	this->CR.bits.PLLON = 1;
