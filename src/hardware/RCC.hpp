@@ -1,4 +1,5 @@
 #include "GPIO.hpp"
+#include "register.hpp"
 
 #include <cmath>
 #include <cstddef>
@@ -17,65 +18,52 @@ using reg32_t = volatile uint32_t;
  */
 class RCC {
   private:
-	union pllcfgr_t {
-		reg32_t reg;
-		struct {
-			reg32_t PLLM : 6;
-			reg32_t PLLN : 9;
-			reg32_t : 1;
-			reg32_t PLLP : 2;
-			reg32_t : 4;
-			reg32_t PLLSRC : 1;
-			reg32_t : 1;
-			reg32_t PLLQ : 4;
-			reg32_t : 4;
-		} bits;
-
-		pllcfgr_t &operator=(const pllcfgr_t& other)
-		{
-			this->reg = other.reg;
-			return *this;
-		}
+	struct pllcfgr_t {
+		reg32_t PLLM : 6;
+		reg32_t PLLN : 9;
+		reg32_t : 1;
+		reg32_t PLLP : 2;
+		reg32_t : 4;
+		reg32_t PLLSRC : 1;
+		reg32_t : 1;
+		reg32_t PLLQ : 4;
+		reg32_t : 4;
+	};
+	struct cfgr_t {
+		reg32_t SW : 2;
+		reg32_t SWS : 2;
+		reg32_t HPRE : 4;
+		reg32_t : 2;
+		reg32_t PPRE1 : 3;
+		reg32_t PPRE2 : 3;
+		reg32_t RTCPRE : 5;
+		reg32_t MCO1 : 2;
+		reg32_t I2SSRC : 1;
+		reg32_t MCO1PRE : 3;
+		reg32_t MCO2PRE : 3;
+		reg32_t MCO2 : 2;
+	};
+	struct cr_t {
+		reg32_t HSION : 1;
+		reg32_t HSIRDY : 1;
+		reg32_t : 1;
+		reg32_t HSITRIM : 5;
+		reg32_t HSICAL : 8;
+		reg32_t HSEON : 1;
+		reg32_t HSERDY : 1;
+		reg32_t HSEBYP : 1;
+		reg32_t CSSON : 1;
+		reg32_t : 4;
+		reg32_t PLLON : 1;
+		reg32_t PLLRDY : 1;
+		reg32_t PLLI2SON : 1;
+		reg32_t PLLI2SRDY : 1;
+		reg32_t : 4;
 	};
 
-	union {
-		reg32_t reg;
-		struct {
-			reg32_t HSION : 1;
-			reg32_t HSIRDY : 1;
-			reg32_t : 1;
-			reg32_t HSITRIM : 5;
-			reg32_t HSICAL : 8;
-			reg32_t HSEON : 1;
-			reg32_t HSERDY : 1;
-			reg32_t HSEBYP : 1;
-			reg32_t CSSON : 1;
-			reg32_t : 4;
-			reg32_t PLLON : 1;
-			reg32_t PLLRDY : 1;
-			reg32_t PLLI2SON : 1;
-			reg32_t PLLI2SRDY : 1;
-			reg32_t : 4;
-		} bits;
-	} CR;
-	pllcfgr_t PLLCFGR;
-	union {
-		reg32_t reg;
-		struct {
-			reg32_t SW : 2;
-			reg32_t SWS : 2;
-			reg32_t HPRE : 4;
-			reg32_t : 2;
-			reg32_t PPRE1 : 3;
-			reg32_t PPRE2 : 3;
-			reg32_t RTCPRE : 5;
-			reg32_t MCO1 : 2;
-			reg32_t I2SSRC : 1;
-			reg32_t MCO1PRE : 3;
-			reg32_t MCO2PRE : 3;
-			reg32_t MCO2 : 2;
-		} bits;
-	} CFGR;
+	reg32<cr_t> CR;
+	reg32<pllcfgr_t> PLLCFGR;
+	reg32<cfgr_t> CFGR;
 	reg32_t CIR;
 	reg32_t AHB1RSTR;
 	reg32_t AHB2RSTR;

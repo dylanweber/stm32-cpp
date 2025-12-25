@@ -18,6 +18,7 @@ find_file(linker_script STM32F401CCU6.ld
 # ELF executable
 set(SRC main.cpp
 	TestClass.cpp
+	lib_glue.cpp
 	hardware/startup.cpp
 	hardware/hardware.cpp
 	hardware/GPIO.cpp
@@ -62,7 +63,7 @@ target_compile_options(${elf_file} PRIVATE
 	-fno-rtti
 
 	# Link with no default libraries
-	# --specs=nano.specs
+	--specs=nano.specs
 	
 	-fdata-sections
 	-ffunction-sections
@@ -87,7 +88,7 @@ target_link_options(${elf_file} PRIVATE
 	-fno-rtti
 
 	# Link with no default libraries
-	# --specs=nano.specs
+	--specs=nano.specs
 	LINKER:--warn-unresolved-symbols
 	LINKER:--gc-sections
 

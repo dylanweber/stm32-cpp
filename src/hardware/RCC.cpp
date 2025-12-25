@@ -52,7 +52,7 @@ void RCC::EnableExternalSystemClock() {
 	}
 
 	// Set PLL scalers and PLL source
-	this->PLLCFGR = pllcfgr_t{
+	this->PLLCFGR = reg32<pllcfgr_t>{
 		.bits = {
 			.PLLM = pll_clocks.pll_m,
 			.PLLN = pll_clocks.pll_n,
