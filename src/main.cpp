@@ -29,14 +29,16 @@ int boot_main() {
 	// Configure SysTick timer & interrupts
 	g_SysTick->Configure(sys_clock, 1000);
 
+	// Create delay class
 	DelayHelper dh{counter};
-	dh.DelayMilliseconds(2000);
+	dh.DelayMilliseconds(2000); // Delay 2 sec
 
 	g_RCC->EnableGPIO(GPIO::GPIOC);
 	g_GPIOC->SetMode(GPIO::PIN13, GPIO::Mode::OUTPUT);
 	g_GPIOC->SetType(GPIO::PIN13, GPIO::Type::PUSH_PULL);
 	g_GPIOC->SetResistor(GPIO::PIN13, GPIO::PUPD::PULL_UP);
 
+	// Blinking LED loop
 	while (true) {
 		g_GPIOC->EnableOutput(GPIO::PIN13);
 		dh.DelayMilliseconds(500);
