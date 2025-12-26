@@ -1,4 +1,15 @@
+/**
+ * @file FLASH.hpp
+ * @author Dylan Weber
+ * @brief FLASH peripheral header file
+ * @version 0.1
+ * @date 2025-12-26
+ * 
+ * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
+ * 
+ */
 #include "RCC.hpp"
+#include "register.hpp"
 
 #include <cstdint>
 #include <type_traits>
@@ -6,9 +17,9 @@
 #pragma once
 #pragma pack(1)
 
+/** @brief Target system voltage used for
+ flash latency calculation */
 #define TARGET_SYSTEM_VOLTAGE 3.3f
-
-using reg32_t = volatile uint32_t;
 
 /**
  * @brief Flash registers class

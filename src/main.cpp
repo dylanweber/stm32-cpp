@@ -1,3 +1,13 @@
+/**
+ * @file main.cpp
+ * @author Dylan Weber
+ * @brief Main bootloader entry source file
+ * @version 0.1
+ * @date 2025-12-26
+ * 
+ * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
+ * 
+ */
 #include "TestClass.hpp"
 #include "interrupts.hpp"
 #include "delay.hpp"
@@ -7,8 +17,16 @@
 #include <cstring>
 #include <atomic>
 
+/**
+ * @brief Basic SysTick counter
+ * 
+ */
 static std::atomic<std::uint32_t> counter = 0;
 
+/**
+ * @brief Basic SysTick interrupt
+ * 
+ */
 void SysTick_Interrupt() {
 	counter++;
 }

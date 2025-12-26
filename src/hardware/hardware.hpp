@@ -1,3 +1,13 @@
+/**
+ * @file hardware.hpp
+ * @author Dylan Weber
+ * @brief Peripheral hardware header file
+ * @version 0.1
+ * @date 2025-12-26
+ * 
+ * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
+ * 
+ */
 #include "FLASH.hpp"
 #include "GPIO.hpp"
 #include "PWR.hpp"

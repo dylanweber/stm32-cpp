@@ -1,3 +1,13 @@
+# File: src/CMakeLists.txt
+# Author: Dylan Weber
+# Brief: Main CMakeLists for bootloader
+# Version: 0.1
+# Date: 2025-12-26
+# Copyright: Apache License Version 2.0, (c) Dylan Weber 2025
+#
+# This CMakeLists builds the bootloader as an elf, Intel hex, and raw bin file
+# on a Cortex-M4 core targetting the STM32F401CC microcontroller.
+#
 cmake_minimum_required(VERSION 3.23)
 
 project(stm32-cpp-test LANGUAGES ASM C CXX)

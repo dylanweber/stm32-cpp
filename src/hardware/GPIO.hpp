@@ -1,3 +1,13 @@
+/**
+ * @file GPIO.hpp
+ * @author Dylan Weber
+ * @brief GPIO peripheral header file
+ * @version 0.1
+ * @date 2025-12-26
+ * 
+ * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
+ * 
+ */
 #include "register.hpp"
 
 #include <cstddef>
@@ -234,7 +244,9 @@ class GPIO {
 	} AFRH;
 
   public:
+	/// @brief GPIO peripheral selection
 	enum Selection { GPIOA = 0, GPIOB = 1, GPIOC = 2, GPIOD = 3, GPIOE = 4, GPIOH = 7 };
+	/// @brief GPIO pin selection
 	enum Pin {
 		PIN0,
 		PIN1,
@@ -253,8 +265,11 @@ class GPIO {
 		PIN14,
 		PIN15
 	};
+	/// @brief GPIO mode selection
 	enum class Mode { INPUT, OUTPUT, ALTERNATE, ANALOG };
+	/// @brief GPIO pin output type
 	enum class Type { PUSH_PULL, OPEN_DRAIN };
+	/// @brief GPIO push-pull output type
 	enum class PUPD { NONE, PULL_UP, PULL_DOWN };
 
 	GPIO();

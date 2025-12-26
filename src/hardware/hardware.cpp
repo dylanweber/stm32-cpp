@@ -1,3 +1,17 @@
+/**
+ * @file hardware.cpp
+ * @author Dylan Weber
+ * @brief Peripheral hardware source file
+ * @version 0.1
+ * @date 2025-12-26
+ * 
+ * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
+ * 
+ * @details Declares the individual memory addresses where the 
+ * peripherals lie in memory and assigns them to a global class
+ * pointer
+ * 
+ */
 #include "hardware.hpp"
 
 GPIO *g_GPIOA = reinterpret_cast<GPIO *>(0x40020000);

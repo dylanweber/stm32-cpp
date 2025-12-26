@@ -1,3 +1,13 @@
+/**
+ * @file interrupts.hpp
+ * @author Dylan Weber
+ * @brief Interrupt table header file
+ * @version 0.1
+ * @date 2025-12-26
+ * 
+ * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
+ * 
+ */
 #include "hardware/startup.hpp"
 #include "hardware/hardware.hpp"
 
@@ -6,11 +16,16 @@
 #pragma once
 #pragma pack(1)
 
+/**
+ * @brief Class for formatting an interrupt vector table
+ * 
+ */
 class alignas(128) InterruptVectorTable {
   private:
 	std::array<void (*)(void), 101> vectors;
 
   public:
+    /// @brief Type of interrupts
     enum class Type {
         RESET = 1,
         NMI = 2,
