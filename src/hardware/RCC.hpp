@@ -10,8 +10,6 @@
 #pragma once
 #pragma pack(1)
 
-using reg32_t = volatile uint32_t;
-
 /**
  * @brief Reset and clock control registers class
  *
@@ -203,7 +201,7 @@ class RCC {
 
 	RCC();
 
-	void EnableExternalSystemClock();
+	int EnableExternalSystemClock();
 
 	/**
 	 * @brief Enables clock signal to specific GPIO peripheral

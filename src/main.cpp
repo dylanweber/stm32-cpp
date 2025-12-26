@@ -5,7 +5,8 @@
 #include <cstring>
 
 int boot_main() {
-	g_RCC->EnableExternalSystemClock();
+	auto sys_clock = g_RCC->EnableExternalSystemClock();
+	g_SysTick->Configure(sys_clock, 1000);
 
 	for (std::size_t i = 0; i < 2000000; i++) {
 		// Do nothing

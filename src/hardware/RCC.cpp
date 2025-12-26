@@ -14,7 +14,7 @@ RCC::RCC() {
  * the external oscillator.
  *
  */
-void RCC::EnableExternalSystemClock() {
+int RCC::EnableExternalSystemClock() {
 	// Enable HSE
 	this->CR.bits.HSEON = 1;
 	while (this->CR.bits.HSERDY != 0b1) {
@@ -73,4 +73,6 @@ void RCC::EnableExternalSystemClock() {
 	while (this->CFGR.bits.SWS != 0b10) {
 		// Do nothing
 	}
+
+	return sys_clock;
 }

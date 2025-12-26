@@ -21,6 +21,7 @@ set(SRC main.cpp
 	lib_glue.cpp
 	hardware/startup.cpp
 	hardware/hardware.cpp
+	hardware/SysTick.cpp
 	hardware/GPIO.cpp
 	hardware/RCC.cpp
 	hardware/PWR.cpp

@@ -1,6 +1,10 @@
 #include <cstdint>
 
-using reg32_t = volatile std::uint32_t;
+#pragma once
+#pragma pack(1)
+
+using reg32_t = volatile uint32_t;
+using reg16_t = volatile uint16_t;
 
 template <typename T> union reg32 {
     reg32_t reg;
