@@ -19,9 +19,11 @@ find_file(linker_script STM32F401CCU6.ld
 set(SRC main.cpp
 	TestClass.cpp
 	lib_glue.cpp
+	interrupts.cpp
 	hardware/startup.cpp
 	hardware/hardware.cpp
 	hardware/SysTick.cpp
+	hardware/SCB.cpp
 	hardware/GPIO.cpp
 	hardware/RCC.cpp
 	hardware/PWR.cpp

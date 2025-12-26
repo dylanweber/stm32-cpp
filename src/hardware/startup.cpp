@@ -1,8 +1,5 @@
 #include "startup.hpp"
 
-#include <cstddef>
-#include <cstring>
-
 /**
  * @brief Reset handler that exectures the initialization functions then calls main
  *
@@ -42,12 +39,8 @@ void Bootloader::Initialize() {
 	}
 }
 
-void Bootloader::SysTick_Handler() noexcept {
-	// Do nothing
-}
-
 // NVIC interrupt table
-extern "C" void (*const vectors[])(void)
+extern "C" const std::array<void(*)(void), 101> vectors
 	__attribute__((used, section(".vectors"))) = {(void (*)(void))(&__stack_top__),
 												  Reset_Handler,
 												  Bootloader::Default_Handler,
@@ -63,7 +56,7 @@ extern "C" void (*const vectors[])(void)
 												  Bootloader::Default_Handler,
 												  nullptr,
 												  Bootloader::Default_Handler,
-												  Bootloader::SysTick_Handler,
+												  Bootloader::Default_Handler,
 												  Bootloader::Default_Handler,
 												  Bootloader::Default_Handler,
 												  Bootloader::Default_Handler,

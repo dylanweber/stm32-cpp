@@ -3,6 +3,7 @@
 #include "PWR.hpp"
 #include "RCC.hpp"
 #include "SysTick.hpp"
+#include "SCB.hpp"
 
 #pragma once
 
@@ -17,3 +18,4 @@ extern RCC *g_RCC;
 extern FLASH *g_FLASH;
 extern PWR *g_PWR;
 extern SysTick *g_SysTick;
+extern SCB *g_SCB;

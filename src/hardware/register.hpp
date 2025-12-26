@@ -5,6 +5,7 @@
 
 using reg32_t = volatile uint32_t;
 using reg16_t = volatile uint16_t;
+using reg8_t = volatile uint8_t;
 
 template <typename T> union reg32 {
     reg32_t reg;
