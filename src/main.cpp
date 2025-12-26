@@ -1,5 +1,6 @@
 #include "TestClass.hpp"
 #include "interrupts.hpp"
+#include "delay.hpp"
 #include "hardware/hardware.hpp"
 
 #include <cstdint>
@@ -28,7 +29,8 @@ int boot_main() {
 	// Configure SysTick timer & interrupts
 	g_SysTick->Configure(sys_clock, 1000);
 
-	while (counter < 2000);
+	DelayHelper dh{counter};
+	dh.DelayMilliseconds(2000);
 
 	g_RCC->EnableGPIO(GPIO::GPIOC);
 	g_GPIOC->SetMode(GPIO::PIN13, GPIO::Mode::OUTPUT);
@@ -37,12 +39,8 @@ int boot_main() {
 
 	while (true) {
 		g_GPIOC->EnableOutput(GPIO::PIN13);
-		for (std::size_t i = 0; i < 20000000; i++) {
-			//  Do nothing
-		}
+		dh.DelayMilliseconds(500);
 		g_GPIOC->DisableOutput(GPIO::PIN13);
-		for (std::size_t i = 0; i < 20000000; i++) {
-			// Do nothing
-		}
+		dh.DelayMilliseconds(500);
 	}
 }

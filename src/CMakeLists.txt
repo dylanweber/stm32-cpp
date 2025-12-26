@@ -20,6 +20,7 @@ set(SRC main.cpp
 	TestClass.cpp
 	lib_glue.cpp
 	interrupts.cpp
+	delay.cpp
 	hardware/startup.cpp
 	hardware/hardware.cpp
 	hardware/SysTick.cpp

@@ -32,4 +32,4 @@ class alignas(128) InterruptVectorTable {
 
 // static_assert(sizeof(InterruptVectorTable) == (101 * sizeof(void (*)(void))),
 // 			  "InterruptVectorTable contains padding bytes.");
-// static_assert(std::is_standard_layout<InterruptVectorTable>::value, "InterruptVectorTable isn't standard layout.");
+static_assert(std::is_standard_layout<InterruptVectorTable>::value, "InterruptVectorTable isn't standard layout.");
