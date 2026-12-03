@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <cstring>
 #include <atomic>
+#include <exception>
 
 /**
  * @brief Basic SysTick counter
@@ -55,6 +56,15 @@ int boot_main() {
 	g_GPIOC->SetMode(GPIO::PIN13, GPIO::Mode::OUTPUT);
 	g_GPIOC->SetType(GPIO::PIN13, GPIO::Type::PUSH_PULL);
 	g_GPIOC->SetResistor(GPIO::PIN13, GPIO::PUPD::PULL_UP);
+
+	try {
+		throw std::exception{};
+	} catch (...) {
+		g_GPIOC->EnableOutput(GPIO::PIN13);
+		dh.DelayMilliseconds(150);
+		g_GPIOC->DisableOutput(GPIO::PIN13);
+		dh.DelayMilliseconds(150);
+	}
 
 	// Blinking LED loop
 	while (true) {

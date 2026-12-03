@@ -29,12 +29,12 @@ extern "C" {
  * @brief Temporary storage in static RAM for exception allocation
  * 
  */
-std::array<std::uint8_t, 256> exception_storage{};
+alignas(8) std::array<std::uint8_t, 256> exception_storage{};
 /**
  * @brief Temporary storage in static RAM for malloc allocation
  * 
  */
-std::array<std::uint8_t, 256> sbrk_storage{};
+alignas(8) std::array<std::uint8_t, 256> sbrk_storage{};
 
 /**
  * @brief Exception handling allocation routine
