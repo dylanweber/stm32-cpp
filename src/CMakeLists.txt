@@ -77,7 +77,7 @@ target_compile_options(${elf_file} PRIVATE
 	-fno-rtti
 
 	# Link with no default libraries
-	--specs=nano.specs
+	--specs=nosys.specs
 	
 	-fdata-sections
 	-ffunction-sections
