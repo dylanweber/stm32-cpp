@@ -1,3 +1,4 @@
+# Build output folder
 build/
 .cortex-debug*
 CMakeUserPresets.json

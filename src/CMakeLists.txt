@@ -102,7 +102,7 @@ target_link_options(${elf_file} PRIVATE
 	-fno-rtti
 
 	# Link with no default libraries
-	--specs=nano.specs
+	--specs=nosys.specs
 	LINKER:--warn-unresolved-symbols
 	LINKER:--gc-sections
 

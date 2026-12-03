@@ -16,13 +16,13 @@ SECTIONS
         *(.text*)
     } > FLASH
     
-    /* .init : {
+    .init : {
         KEEP (*(SORT_NONE(.init)))
-    }
+    } > FLASH
 
     .fini : {
         KEEP (*(SORT_NONE(.fini)))
-    } */
+    } > FLASH
 
     .rodata : {
         *(.rodata*)
@@ -66,9 +66,13 @@ SECTIONS
         KEEP (*(.dtors))
     } > FLASH
     
+    .ARM.extab : {
+        KEEP (*(.ARM.extab* .gnu.linkonce.armextab.*))
+    } > FLASH
+
     .ARM.exidx : {
         __exidx_start = .;
-        *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+        KEEP (*(.ARM.exidx* .gnu.linkonce.armexidx.*))
         __exidx_end = .;
     } > FLASH
 
