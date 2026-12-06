@@ -71,6 +71,7 @@ class PWR {
 		this->CR.bits.VOS = (value == PWR::Scale::DIV2) ? 0b10 : 0b01;
 	}
 };
+
 #pragma pack(pop)
 
 static_assert(sizeof(PWR) == 2 * sizeof(reg32_t), "PWR contains padding bytes.");

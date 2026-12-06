@@ -47,6 +47,7 @@ class SCB {
 	// static_assert(0xE000E008 + offsetof(SCB, CPUID) == 0xE000ED00, "CPUID has incorrect offset.");
 	// static_assert(0xE000E008 + offsetof(SCB, VTOR) == 0xE000ED08, "VTOR has incorrect offset.");
 };
+
 #pragma pack(pop)
 
 static_assert(sizeof(SCB) == (846 * sizeof(reg32_t)), "SCB contains padding bytes.");

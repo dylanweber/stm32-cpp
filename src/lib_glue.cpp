@@ -17,12 +17,31 @@
 #include <cstddef>
 
 /**
+ * Override new and delete
+ * 
+ */
+void* operator new(std::size_t) {
+    Bootloader::Default_Handler();
+}
+void* operator new[](std::size_t) {
+    Bootloader::Default_Handler();
+}
+void operator delete(void*) noexcept {
+    Bootloader::Default_Handler();
+}
+void operator delete[](void*) noexcept {
+    Bootloader::Default_Handler();
+}
+void operator delete(void*, std::size_t) noexcept {
+    Bootloader::Default_Handler();
+}
+void operator delete[](void*, std::size_t) noexcept {
+    Bootloader::Default_Handler();
+}
+
+/**
  * Required C/C++ stdlib handling code
  */
-// void operator delete(void*) noexcept {}
-// void operator delete[](void*) noexcept {}
-// void operator delete(void*, std::size_t) noexcept {}
-// void operator delete[](void*, std::size_t) noexcept {}
 
 namespace __cxxabiv1 {
 

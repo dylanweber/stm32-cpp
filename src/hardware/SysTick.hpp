@@ -53,6 +53,7 @@ class SysTick {
 	SysTick();
 	void Configure(const int sys_clock, const int freq);
 };
+
 #pragma pack(pop)
 
 static_assert(sizeof(SysTick) == 4 * sizeof(reg32_t), "SysTick contains padding bytes.");

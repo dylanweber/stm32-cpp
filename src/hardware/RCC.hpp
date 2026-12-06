@@ -345,6 +345,7 @@ class RCC {
 		}
 	}
 };
+
 #pragma pack(pop)
 
 static_assert(sizeof(RCC) == 36 * sizeof(reg32_t), "RCC contains padding bytes.");

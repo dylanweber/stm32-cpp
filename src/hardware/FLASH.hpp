@@ -82,6 +82,7 @@ class FLASH {
 		this->ACR.bits.LATENCY = latency;
 	}
 };
+
 #pragma pack(pop)
 
 static_assert(sizeof(FLASH) == 6 * sizeof(reg32_t), "FLASH contains padding bytes.");

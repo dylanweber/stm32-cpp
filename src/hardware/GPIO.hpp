@@ -291,6 +291,7 @@ class GPIO {
 		return static_cast<GPIO::Selection>((reinterpret_cast<int>(this) & 0xFFFF) / 0x400);
 	}
 };
+
 #pragma pack(pop)
 
 static_assert(sizeof(GPIO) == 10 * sizeof(reg32_t), "GPIO contains padding bytes.");
