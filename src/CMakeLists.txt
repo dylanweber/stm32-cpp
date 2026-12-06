@@ -43,7 +43,7 @@ set(SRC main.cpp
 add_executable(${elf_file} ${SRC})
 
 # Set standard target to C++17
-target_compile_features(${elf_file} PRIVATE cxx_std_20)
+target_compile_features(${elf_file} PRIVATE cxx_std_23)
 
 # CPU link & compile options
 set(CPU_SETTINGS
@@ -153,6 +153,7 @@ endif()
 if(CMAKE_BUILD_TYPE MATCHES "Release" AND DOXYGEN_FOUND)
 	set(DOXYGEN_GENERATE_HTML YES)
 	set(DOXYGEN_GENERATE_LATEX YES)
+
 	doxygen_add_docs(${elf_file}_docs 
 		ALL
 		COMMENT "Generating documentation")

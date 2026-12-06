@@ -58,6 +58,10 @@ class PWR {
 	} CSR;
 
   public:
+	/**
+	 * @brief Power scale divisor enum
+	 * 
+	 */
 	enum class Scale { DIV3, DIV2 };
 
 	PWR();

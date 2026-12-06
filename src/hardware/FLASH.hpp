@@ -49,6 +49,13 @@ class FLASH {
   public:
 	FLASH();
 
+	/**
+	 * @brief Determines flash latency value by MCU voltage and operating frequency
+	 * 
+	 * @param operating_voltage Operating voltage
+	 * @param frequency MCU frequency
+	 * @return constexpr uint8_t Calculated flash latency value
+	 */
 	static constexpr uint8_t CalculateFlashLatency(float operating_voltage, int frequency) {
 		int multiple = 0;
 
@@ -72,6 +79,10 @@ class FLASH {
 		return static_cast<uint8_t>(frequency / (multiple * 1000000));
 	}
 
+	/**
+	 * @brief Enables flash prefetching cache
+	 * 
+	 */
 	inline void EnablePrefetchCache() {
 		this->ACR.bits.DCEN = 1;
 		this->ACR.bits.ICEN = 1;

@@ -20,21 +20,40 @@
  * Override new and delete
  * 
  */
+
+/**
+ * @brief Stubbed new operator
+ */
 void* operator new(std::size_t) {
     Bootloader::Default_Handler();
 }
+/**
+ * @brief Stubbed new operator
+ */
 void* operator new[](std::size_t) {
     Bootloader::Default_Handler();
 }
+/**
+ * @brief Stubbed delete operator
+ */
 void operator delete(void*) noexcept {
     Bootloader::Default_Handler();
 }
+/**
+ * @brief Stubbed delete operator
+ */
 void operator delete[](void*) noexcept {
     Bootloader::Default_Handler();
 }
+/**
+ * @brief Stubbed delete operator
+ */
 void operator delete(void*, std::size_t) noexcept {
     Bootloader::Default_Handler();
 }
+/**
+ * @brief Stubbed delete operator
+ */
 void operator delete[](void*, std::size_t) noexcept {
     Bootloader::Default_Handler();
 }
@@ -45,12 +64,20 @@ void operator delete[](void*, std::size_t) noexcept {
 
 namespace __cxxabiv1 {
 
+/**
+ * @brief Terminate handler pointer
+ * 
+ */
 std::terminate_handler __terminate_handler = Bootloader::Default_Handler;
 
 }  // namespace __cxxabiv1
 
 namespace __gnu_cxx {
 
+/**
+ * @brief Stubbed verbose terminate handler
+ * 
+ */
 void __verbose_terminate_handler() {
 	Bootloader::Default_Handler();
 }

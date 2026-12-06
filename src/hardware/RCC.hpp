@@ -170,9 +170,9 @@ class RCC {
 	 * @brief 3 PLL register scaler values
 	 */
 	struct PLLClocks {
-		uint32_t pll_m;
-		uint32_t pll_n;
-		uint32_t pll_p;
+		uint32_t pll_m; ///< PLL M value 
+		uint32_t pll_n; ///< PLL N value
+		uint32_t pll_p; ///< PLL P value
 	};
 
 	/**
@@ -244,6 +244,11 @@ class RCC {
 		// }
 	}
 
+	/**
+	 * @brief Disables clock signal to specific GPIO peripheral
+	 * 
+	 * @param selection 
+	 */
 	inline void DisableGPIO(const enum GPIO::Selection selection) {
 		this->AHB1ENR.reg &= ~(1 << selection);
 	}

@@ -43,6 +43,16 @@ void GPIO::SetMode(GPIO::Pin pin_num, GPIO::Mode mode) {
 }
 
 /**
+ * @brief Gets pin mode for GPIO pin
+ * 
+ * @param pin_num Pin number enum
+ * @return GPIO::Mode Pin mode enum
+ */
+GPIO::Mode GPIO::GetMode(GPIO::Pin pin_num) {
+	return GPIO::Mode();
+}
+
+/**
  * @brief Sets output type of GPIO pin between push/pull and
  * open drain.
  *
