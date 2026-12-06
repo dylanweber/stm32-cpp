@@ -19,10 +19,10 @@
 /**
  * Required C/C++ stdlib handling code
  */
-void operator delete(void*) noexcept {}
-void operator delete[](void*) noexcept {}
-void operator delete(void*, std::size_t) noexcept {}
-void operator delete[](void*, std::size_t) noexcept {}
+// void operator delete(void*) noexcept {}
+// void operator delete[](void*) noexcept {}
+// void operator delete(void*, std::size_t) noexcept {}
+// void operator delete[](void*, std::size_t) noexcept {}
 
 namespace __cxxabiv1 {
 
@@ -72,10 +72,10 @@ void __cxa_free_exception([[maybe_unused]] void *ptr) noexcept {
 }
 
 // Function declarations
-void _exit([[maybe_unused]] int code) noexcept __attribute__((used));
-int _getpid_r() noexcept __attribute__((used));
-int _kill_r() noexcept __attribute__((used));
-void *_sbrk(int incr) noexcept __attribute__((used));
+[[gnu::used]] void _exit([[maybe_unused]] int code) noexcept;
+[[gnu::used]] int _getpid_r() noexcept;
+[[gnu::used]] int _kill_r() noexcept;
+[[gnu::used]] void *_sbrk(int incr) noexcept;
 
 // Function definitions
 

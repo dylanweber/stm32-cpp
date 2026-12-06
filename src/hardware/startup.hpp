@@ -8,6 +8,8 @@
  * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
  * 
  */
+#pragma once
+
 #include <cstddef>
 #include <cstring>
 #include <array>
@@ -65,4 +67,4 @@ void Initialize();
  * @brief Default interrupt table in flash, used on boot.
  * 
  */
-extern "C" const std::array<void(*)(void), 101> vectors;
+extern const std::array<void(*)(void), 101> vectors;
