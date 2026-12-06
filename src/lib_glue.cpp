@@ -4,41 +4,56 @@
  * @brief libc/libstdc++ glue source file
  * @version 0.1
  * @date 2025-12-26
- * 
+ *
  * @copyright Apache License Version 2.0, (c) Dylan Weber 2025
- * 
+ *
  */
 #include "hardware/startup.hpp"
 
 #include <array>
-#include <exception>
 #include <cstdint>
+#include <cstdlib>
+#include <exception>
+#include <cstddef>
 
 /**
  * Required C/C++ stdlib handling code
  */
+void operator delete(void*) noexcept {}
+void operator delete[](void*) noexcept {}
+void operator delete(void*, std::size_t) noexcept {}
+void operator delete[](void*, std::size_t) noexcept {}
+
 namespace __cxxabiv1 {
 
 std::terminate_handler __terminate_handler = Bootloader::Default_Handler;
 
+}  // namespace __cxxabiv1
+
+namespace __gnu_cxx {
+
+void __verbose_terminate_handler() {
+	Bootloader::Default_Handler();
 }
+
+}  // namespace __gnu_cxx
 
 extern "C" {
 
 /**
  * @brief Temporary storage in static RAM for exception allocation
- * 
+ *
  */
 alignas(8) std::array<std::uint8_t, 256> exception_storage{};
 /**
  * @brief Temporary storage in static RAM for malloc allocation
- * 
+ *
  */
 alignas(8) std::array<std::uint8_t, 256> sbrk_storage{};
 
 /**
  * @brief Exception handling allocation routine
- * 
+ *
  * @param p_size Size of exception object (ignored)
  * @return void* Pointer to exception object
  */
@@ -49,7 +64,7 @@ void *__cxa_allocate_exception([[maybe_unused]] unsigned int p_size) noexcept {
 
 /**
  * @brief Exception handling free routine
- * 
+ *
  * @param ptr Pointer to exception object (ignored)
  */
 void __cxa_free_exception([[maybe_unused]] void *ptr) noexcept {
@@ -65,10 +80,18 @@ void *_sbrk(int incr) noexcept __attribute__((used));
 // Function definitions
 
 /**
+ * @brief C abort function
+ * 
+ */
+[[noreturn]] void abort() noexcept {
+    Bootloader::Default_Handler();
+}
+
+/**
  * @brief Exit libc function
- * 
+ *
  * @details Causes infinite loop
- * 
+ *
  * @param code Exit code
  */
 void _exit([[maybe_unused]] int code) noexcept {
@@ -77,7 +100,7 @@ void _exit([[maybe_unused]] int code) noexcept {
 
 /**
  * @brief GetPID libc function
- * 
+ *
  * @return int Blank PID number
  */
 int _getpid_r() noexcept {
@@ -86,9 +109,9 @@ int _getpid_r() noexcept {
 
 /**
  * @brief Kill libc function
- * 
+ *
  * @details Causes infinite loop
- * 
+ *
  * @return int Error code if returned
  */
 int _kill_r() noexcept {
@@ -98,7 +121,7 @@ int _kill_r() noexcept {
 
 /**
  * @brief System break libc function
- * 
+ *
  * @param incr Amount of additional memory to allocate
  * @return void* Allocated memory pointer
  */
