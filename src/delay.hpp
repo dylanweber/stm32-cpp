@@ -12,12 +12,12 @@
 #include <atomic>
 
 #pragma once
-#pragma pack(1)
 
 /**
  * @brief Delay loop helper object
  * 
  */
+#pragma pack(push, 1)
 class DelayHelper {
   private:
     std::atomic<std::uint32_t> &m_counter;
@@ -27,3 +27,4 @@ class DelayHelper {
 
     void DelayMilliseconds(std::uint32_t delay);
 };
+#pragma pack(pop)

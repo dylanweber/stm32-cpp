@@ -18,7 +18,7 @@
 #include <type_traits>
 
 #pragma once
-#pragma pack(1)
+#pragma pack(push, 1)
 
 /**
  * @brief Reset and clock control registers class
@@ -345,6 +345,7 @@ class RCC {
 		}
 	}
 };
+#pragma pack(pop)
 
 static_assert(sizeof(RCC) == 36 * sizeof(reg32_t), "RCC contains padding bytes.");
 static_assert(std::is_standard_layout<RCC>::value, "RCC isn't standard layout.");

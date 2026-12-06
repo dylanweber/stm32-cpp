@@ -14,12 +14,13 @@
 #include <cstdint>
 
 #pragma once
-#pragma pack(1)
+
 
 /**
  * @brief Class for formatting an interrupt vector table
  *
  */
+#pragma pack(push, 1)
 class alignas(128) InterruptVectorTable {
   private:
 	std::array<void (*)(void), 101> vectors;
@@ -44,6 +45,7 @@ class alignas(128) InterruptVectorTable {
 	void SetInterrupt(Type type, void (*func)(void));
 	void Apply();
 };
+#pragma pack(pop)
 
 static_assert(sizeof(InterruptVectorTable) == (101 * sizeof(void (*)(void))) ||
 				  sizeof(InterruptVectorTable) == 512,

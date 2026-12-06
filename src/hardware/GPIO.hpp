@@ -15,7 +15,7 @@
 #include <type_traits>
 
 #pragma once
-#pragma pack(1)
+#pragma pack(push, 1)
 
 /**
  * @brief General purpose input/output registers class
@@ -291,6 +291,7 @@ class GPIO {
 		return static_cast<GPIO::Selection>((reinterpret_cast<int>(this) & 0xFFFF) / 0x400);
 	}
 };
+#pragma pack(pop)
 
 static_assert(sizeof(GPIO) == 10 * sizeof(reg32_t), "GPIO contains padding bytes.");
 static_assert(std::is_standard_layout<GPIO>::value, "GPIO isn't standard layout.");

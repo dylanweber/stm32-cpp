@@ -13,7 +13,7 @@
 #include <type_traits>
 
 #pragma once
-#pragma pack(1)
+#pragma pack(push, 1)
 
 /**
  * @brief SysTick abstraction class
@@ -53,6 +53,7 @@ class SysTick {
 	SysTick();
 	void Configure(const int sys_clock, const int freq);
 };
+#pragma pack(pop)
 
 static_assert(sizeof(SysTick) == 4 * sizeof(reg32_t), "SysTick contains padding bytes.");
 static_assert(std::is_standard_layout<SysTick>::value, "SysTick isn't standard layout.");

@@ -11,7 +11,7 @@
 #include <cstdint>
 
 #pragma once
-#pragma pack(1)
+#pragma pack(push, 1)
 
 /// @brief 32-bit register
 using reg32_t = volatile uint32_t;
@@ -45,3 +45,5 @@ template <typename T> union reg32 {
 
     static_assert(sizeof(T) == 4);
 };
+
+#pragma pack(pop)

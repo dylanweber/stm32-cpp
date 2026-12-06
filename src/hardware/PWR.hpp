@@ -12,7 +12,7 @@
 #include <type_traits>
 
 #pragma once
-#pragma pack(1)
+#pragma pack(push, 1)
 
 using reg32_t = volatile uint32_t;
 
@@ -71,6 +71,7 @@ class PWR {
 		this->CR.bits.VOS = (value == PWR::Scale::DIV2) ? 0b10 : 0b01;
 	}
 };
+#pragma pack(pop)
 
 static_assert(sizeof(PWR) == 2 * sizeof(reg32_t), "PWR contains padding bytes.");
 static_assert(std::is_standard_layout<PWR>::value, "PWR isn't standard layout.");
